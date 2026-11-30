@@ -1,4 +1,4 @@
-FROM public.ecr.aws/docker/library/node:22-bookworm-slim
+FROM node:22-bookworm-slim
 LABEL org.opencontainers.image.title="SocialMediaScraper offline MCP preview"
 LABEL org.opencontainers.image.description="Pinned MIT adapter, 197 dated operations; paid execution permanently disabled in this image"
 LABEL org.opencontainers.image.source="https://github.com/aistudio12/socialmediascraper-mcp-node"
