@@ -1,8 +1,10 @@
 # SocialMediaScraper MCP — native Node.js adapter
 
+[Official website: socialmediascraper.org](https://socialmediascraper.org/) · [API docs](https://socialmediascraper.org/docs/) · [Current pricing](https://socialmediascraper.org/pricing)
+
 [SocialMediaScraper](https://socialmediascraper.org/) provides the data API used by this MIT native Node.js adapter. Source is public at [aistudio12/socialmediascraper-mcp-node](https://github.com/aistudio12/socialmediascraper-mcp-node). Version 0.1.1 changes packaging metadata and documentation only; the original 0.1.0 GitHub development release remains separate and unchanged.
 
-Registry availability is separate from source or a development release. This 0.1.1 package was prepared as a local release candidate on 2026-11-30; check the [npm package page](https://www.npmjs.com/package/socialmediascraper-mcp) for actual published versions before using a registry installation. That page or a prior 404 does not reserve a name or prove this candidate has been published.
+The [GitHub v0.1.1 development prerelease](https://github.com/aistudio12/socialmediascraper-mcp-node/releases/tag/v0.1.1) is publicly downloadable. Use the explicit release URL below for installation. npm registry publication is separate and is not claimed; a package-name lookup or earlier 404 does not reserve a name. The latest source documentation and framework examples may be newer than the immutable development archive.
 
 This MIT-licensed adapter exposes four MCP tools to a local MCP host using the official TypeScript MCP SDK v2.4.0. Runtime code is native JavaScript/Node.js: it does not launch Python, install a Python client, or proxy commands through a shell. The bundled, versioned catalog contains 197 SocialMediaScraper customer operations across public profiles, posts, comments, transcripts and other social research workflows. Account/internal endpoints are excluded.
 
@@ -20,11 +22,16 @@ npm test
 npm pack --ignore-scripts
 ```
 
-To install the prepared tarball in a local host project:
+Install the verified GitHub development archive in a new local host project:
 
 ```sh
-npm install --ignore-scripts /absolute/path/socialmediascraper-mcp-0.1.1.tgz
+npm install --ignore-scripts --no-audit --no-fund \
+  https://github.com/aistudio12/socialmediascraper-mcp-node/releases/download/v0.1.1/socialmediascraper-mcp-0.1.1.tgz
 ```
+
+Archive SHA-256: `98d24faf67114de1596645e40f5808fe514c0acec27a0b8c410aa735439fcc0e`. This identifies the existing downloadable v0.1.1 asset, not a newly packed checkout. Package metadata says 0.1.1; the unchanged MCP runtime still reports 0.1.0. Installation downloads package dependencies, while the offline tool workflow below sends no provider request. The CLI waits for an MCP client on stdin/stdout; launching it alone does not fetch data.
+
+For an already downloaded copy, `npm install --ignore-scripts /absolute/path/socialmediascraper-mcp-0.1.1.tgz` is also supported.
 
 Configure an MCP host to launch the local installed CLI with a Node >=20 executable:
 
@@ -33,13 +40,24 @@ Configure an MCP host to launch the local installed CLI with a Node >=20 executa
   "mcpServers": {
     "socialmediascraper": {
       "command": "/absolute/path/to/node",
-      "args": ["/absolute/path/to/project/node_modules/socialmediascraper-mcp/src/cli.js"]
+      "args": ["/absolute/path/to/project/node_modules/socialmediascraper-mcp/src/cli.js"],
+      "env": {
+        "SOCIALMEDIASCRAPER_ENABLE_PAID_REQUESTS": "false",
+        "SOCIALMEDIASCRAPER_PROCESS_BUDGET_USD": "0"
+      }
     }
   }
 }
 ```
 
 Replace paths with actual local paths. Default configuration is offline; no key is needed for discovery, inspection or preview. The CLI's stdout contains MCP protocol messages only. There are no install hooks, telemetry, automatic catalog refreshes or outgoing API calls on startup.
+
+## Verified framework client examples
+
+- [FastMCP client-only example](https://github.com/aistudio12/socialmediascraper-mcp-node/tree/3cf13cf3b3241a4c14ba46e35b100dab764f21f4/examples/fastmcp): `fastmcp-slim[client]==4.2.6` and `mcp==2.3.0`; actual stdio discovery, inspection, synthetic preview, invalid-input rejection and default-disabled execution refusal. Python and Node network guards each recorded zero attempts. No LLM is configured.
+- [Haystack MCPToolset and ToolInvoker example](https://github.com/aistudio12/socialmediascraper-mcp-node/tree/8f57d88cec09952565e8a9a67ecf370701f34f0f/examples/haystack): actual Haystack 2.23.0 / mcp-haystack 2.2.0 Pipeline with only the three offline tools. This pinned example does not claim support for Haystack 3.5, whose ToolInvoker import failed during the initial compatibility attempt.
+
+Both examples include executable setup instructions and use the same public development archive above. They were run on Python 3.13.5/macOS arm64 and Node 22.22.3, with zero model/provider/paid calls. They do not establish desktop-host, hosted OAuth or live-data compatibility, and they are independent examples rather than framework certification. Current [API documentation](https://socialmediascraper.org/docs/) and [pricing](https://socialmediascraper.org/pricing) govern any separately approved real data call.
 
 ## Four tools
 
