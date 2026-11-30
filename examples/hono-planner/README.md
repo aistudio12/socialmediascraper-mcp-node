@@ -6,7 +6,7 @@ An original MIT Hono example for developers exploring a social-data API before i
 
 ## Install and verify
 
-Node>=20 is declared; Node22.22.3 on macOS arm64 was actually tested. Node20, Bun, Deno, Workers and other operating systems were not tested. This directory is a private source example, not a new npm package publication.
+Node>=20 is declared; Node22.22.3 on macOS arm64 was actually tested. Node20, Bun, Deno, Workers and other operating systems were not tested. This public source example sets `private:true` in its package manifest to prevent npm publication.
 
 From this directory in a checkout of the repository:
 
