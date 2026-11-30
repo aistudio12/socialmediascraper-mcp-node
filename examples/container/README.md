@@ -6,6 +6,18 @@ This image packages the actual Node v0.1.1 development-release adapter, verified
 
 The bundled dated catalog has 197 operations. The four Node tools are `search_operations`, `inspect_operation`, `preview_request`, and `execute_request`. With the shipped entrypoint, `execute_request` is disabled by its explicit configuration. Setting paid-execution environment variables will not enable it. The underlying adapter code retains opt-in execution capabilities. Overriding or modifying this entrypoint is outside this preview configuration; the container is not an authorization boundary against someone who controls its command or filesystem.
 
+## Verified public installation
+
+The public GHCR tag is `v0.1.1-preview1`; no `latest` tag is claimed. Prefer this exact runtime digest:
+
+```sh
+docker run --rm -i --network=none --read-only --cap-drop=ALL --security-opt=no-new-privileges ghcr.io/aistudio12/socialmediascraper-mcp-preview@sha256:40e5a9a8cf32412ad04128d8b7176b04261ac8a72e9fba27d9090740c3cd2862
+```
+
+[Build and publish](https://github.com/aistudio12/socialmediascraper-mcp-node/actions/runs/46527172024/job/142231164555) passed, followed by [a separate anonymous pull and 11 actual MCP SDK checks](https://github.com/aistudio12/socialmediascraper-mcp-node/actions/runs/46527539193/job/142232483075). The latter used a fresh empty Docker credentials directory and then tested two containers with external networking disabled. The actual image platform was `linux/amd64`, running as `node`; other architectures and desktop MCP client GUIs are untested. It was built from revision `50c4519791139ce8a1388d0ba5118aa3e3ec427b`; later source documentation does not change that immutable image.
+
+The package page also retains an old untagged provenance attachment beginning `9d08...`. That `unknown/unknown` in-toto document is **not runnable**; do not use its digest. The runtime digest above has ten actual filesystem layers and the fixed `/app/entrypoint.mjs` entrypoint.
+
 ## Build and run
 
 A compatible OCI/container runtime is required. From the repository root:
