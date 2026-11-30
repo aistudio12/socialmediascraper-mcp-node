@@ -1,0 +1,34 @@
+name: VoltAgent MCP preview compatibility
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  stdio-preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install exact direct dependencies without lifecycle scripts
+        working-directory: examples/voltagent-preview
+        run: npm install --ignore-scripts --no-audit --no-fund
+      - name: Anonymous fixed-digest pull and actual VoltAgent stdio checks
+        working-directory: examples/voltagent-preview
+        run: |
+          export DOCKER_CONFIG="$(mktemp -d)"
+          docker pull ghcr.io/aistudio12/socialmediascraper-mcp-preview@sha256:40e5a9a8cf32412ad04128d8b7176b04261ac8a72e9fba27d9090740c3cd2862
+          npm test
+      - name: Preserve resolved dependency lock and source for reproducibility
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: voltagent-preview-tested-source
+          path: |
+            examples/voltagent-preview/package-lock.json
+            examples/voltagent-preview/package.json
+            examples/voltagent-preview/smoke.mjs
+            examples/voltagent-preview/network-guard.cjs
+          retention-days: 14
