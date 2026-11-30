@@ -1,0 +1,3 @@
+# Resolve an environment-specific wheel/hash lock on other platforms.
+google-adk[mcp]==2.15.1
+mcp==2.3.0
