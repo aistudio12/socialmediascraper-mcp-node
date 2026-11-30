@@ -1,0 +1,39 @@
+name: Bun interpreted and compiled MCP preview
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  linux-consumer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: '1.4.5'
+      - name: Install client dependencies without lifecycle scripts
+        working-directory: examples/bun-preview
+        run: bun install --ignore-scripts
+      - name: Pull immutable public preview image anonymously
+        run: |
+          export DOCKER_CONFIG="$(mktemp -d)"
+          docker pull ghcr.io/aistudio12/socialmediascraper-mcp-preview@sha256:40e5a9a8cf32412ad04128d8b7176b04261ac8a72e9fba27d9090740c3cd2862
+      - name: Actual Bun interpreted client in isolated network namespace
+        working-directory: examples/bun-preview
+        run: |
+          SMS_BUN_EXECUTABLE="$(command -v bun)"
+          sudo unshare --net "$SMS_BUN_EXECUTABLE" smoke.ts --isolated
+      - name: Compile the same client to an executable
+        working-directory: examples/bun-preview
+        run: bun build smoke.ts --compile --outfile /tmp/sms-bun-preview
+      - name: Actual compiled consumer in isolated network namespace
+        working-directory: examples/bun-preview
+        run: sudo unshare --net /tmp/sms-bun-preview --isolated
+      - name: Preserve resolved Bun dependency lock
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: bun-preview-dependency-lock
+          path: examples/bun-preview/bun.lock
+          retention-days: 14
