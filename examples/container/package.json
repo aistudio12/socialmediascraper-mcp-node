@@ -1,0 +1,9 @@
+{
+  "name": "socialmediascraper-container-checks",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "description": "Real SDK stdio checks against the preview-only OCI image; no provider request",
+  "dependencies": {"@modelcontextprotocol/client": "2.4.0"}
+}
