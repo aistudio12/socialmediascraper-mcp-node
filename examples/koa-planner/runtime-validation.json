@@ -1,0 +1,96 @@
+{
+  "at": "2026-11-30T23:46:01.221664+00:00",
+  "passed": true,
+  "node": "22.22.3",
+  "platform": "macOS arm64",
+  "koa": "3.3.0",
+  "bodyparser": "6.1.0",
+  "mcpClient": "2.4.0",
+  "adapterSHA256": "98d24faf67114de1596645e40f5808fe514c0acec27a0b8c410aa735439fcc0e",
+  "adapterArchiveFilesMatched": 13,
+  "freshAdapterInstall": false,
+  "result": {
+    "externalAttempts": 0,
+    "loopbackConnections": 4,
+    "actualLoopbackHttp": true,
+    "requests": 21,
+    "mcpStats": {
+      "started": 8,
+      "closed": 8,
+      "tools": [
+        "search_operations",
+        "search_operations",
+        "inspect_operation",
+        "preview_request",
+        "preview_request",
+        "preview_request",
+        "preview_request",
+        "preview_request"
+      ],
+      "childGuardCounts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "contextAudit": [
+      {
+        "before": "local-2",
+        "after": "local-2",
+        "action": "search"
+      },
+      {
+        "before": "local-3",
+        "after": "local-3",
+        "action": "search"
+      },
+      {
+        "before": "local-4",
+        "after": "local-4",
+        "action": "inspect"
+      },
+      {
+        "before": "local-5",
+        "after": "local-5",
+        "action": "preview"
+      },
+      {
+        "before": "local-6",
+        "after": "local-6",
+        "action": "preview"
+      },
+      {
+        "before": "local-9",
+        "after": "local-9",
+        "action": "preview"
+      },
+      {
+        "before": "local-7",
+        "after": "local-7",
+        "action": "preview"
+      },
+      {
+        "before": "local-8",
+        "after": "local-8",
+        "action": "preview"
+      }
+    ],
+    "concurrentRequestCount": 3,
+    "invalidRequestsBeforeAdditionalSpawn": 12,
+    "noContextOutsideRequest": true,
+    "providerCalls": 0,
+    "modelCalls": 0,
+    "paidCalls": 0
+  },
+  "limits": [
+    "Exported startServer factory tested, standalone CLI entry not separately exercised",
+    "No Gemini/Claude/hosted OAuth/model/provider execution",
+    "No crash, client-disconnect, overload, multi-process, distributed budget or security audit claims"
+  ],
+  "initialFailureRetained": true
+}
