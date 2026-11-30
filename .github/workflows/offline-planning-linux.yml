@@ -79,7 +79,8 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          MCP_ENTRY="$(node -e 'const p=require("path");console.log(p.join(p.dirname(require.resolve("socialmediascraper-mcp",{paths:[process.argv[1]]})),"cli.js"))' "$RUNNER_TEMP/node-planner")"
+          MCP_ENTRY="$(node --input-type=module -e 'import {createRequire} from "node:module";import path from "node:path";const installedRequire=createRequire(path.join(process.argv[1],"package.json"));console.log(path.join(path.dirname(installedRequire.resolve("socialmediascraper-mcp")),"cli.js"));' "$RUNNER_TEMP/node-planner")"
+          test "$MCP_ENTRY" = "$RUNNER_TEMP/node-planner/node_modules/socialmediascraper-mcp/src/cli.js"
           set +e
           "$RUNNER_TEMP/planner-venv/bin/python" verify_api.py \
             --node "$(command -v node)" --cli "$MCP_ENTRY" \
