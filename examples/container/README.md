@@ -11,7 +11,7 @@ The bundled dated catalog has 197 operations. The four Node tools are `search_op
 A compatible OCI/container runtime is required. From the repository root:
 
 ```sh
-docker build -t socialmediascraper-preview examples/container
+docker buildx build --load --provenance=false --sbom=false -t socialmediascraper-preview examples/container
 docker run --rm -i --network=none --read-only --cap-drop=ALL --security-opt=no-new-privileges socialmediascraper-preview
 ```
 
@@ -36,7 +36,7 @@ The manual workflow first builds and tests without publishing. `smoke.mjs` uses 
 
 Builds require the public Node base image, the hash-verified GitHub release and npm dependencies. Those setup downloads are separate from offline invocation. The cloud workflow configures Google's documented public-image cache through the Docker daemon; no registry account, personal access token or cloud trial is created. The initial ECR-base build passed, but the next ECR pull returned 429, so that failed run never pushed an image. The changed base source must pass the complete checks again. The base tag and transitive dependency resolution can change across builds; use the published content digest once available, and consult the workflow's resolved dependency tree and runtime platform. No reproducible-build, security certification or vulnerability-free claim is made.
 
-The image and test-only SDK client have separate dependency trees. The wrapper retains the adapter's MIT license and contains no secret. Tests and source preparation alone do not prove a public registry push or anonymous pull; those states must be verified separately.
+The image and test-only SDK client have separate dependency trees. The wrapper retains the adapter's MIT license and contains no secret. Tests and source preparation alone do not prove a public registry push or anonymous pull; those states must be verified separately. One interrupted publication exposed only an in-toto provenance attachment with unknown/unknown platform, which is not a runnable image. Do not install that attachment digest. The workflow now requests a single-platform local image with automatic provenance/SBOM attachments disabled, then runs the complete checks before push. No signed-provenance, SBOM or supply-chain certification claim is made.
 
 ## Costs and limits
 
