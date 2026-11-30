@@ -1,0 +1,45 @@
+name: Preview-only MCP container
+on:
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: Publish tested image to GHCR (not Docker Hub)
+        type: boolean
+        default: false
+permissions:
+  contents: read
+jobs:
+  build-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      packages: write
+    env:
+      IMAGE: ghcr.io/aistudio12/socialmediascraper-mcp-preview
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Build verified release image
+        run: |
+          docker build --pull --label "org.opencontainers.image.revision=$GITHUB_SHA" -t "$IMAGE:build-$GITHUB_SHA" examples/container
+          docker image inspect "$IMAGE:build-$GITHUB_SHA" --format 'Runtime platform={{.Os}}/{{.Architecture}} id={{.Id}} user={{.Config.User}}'
+      - name: Install test-only real SDK client
+        working-directory: examples/container
+        run: npm install --ignore-scripts --no-audit --no-fund
+      - name: Test fixed-disabled stdio image without external networking
+        working-directory: examples/container
+        run: node smoke.mjs "$IMAGE:build-$GITHUB_SHA"
+      - name: Record resolved dependency tree
+        run: docker run --rm --network=none --read-only --entrypoint npm "$IMAGE:build-$GITHUB_SHA" ls --all
+      - name: Publish already-tested content
+        if: ${{ inputs.publish }}
+        env:
+          GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          printf '%s' "$GHCR_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          docker tag "$IMAGE:build-$GITHUB_SHA" "$IMAGE:v0.1.1-preview1"
+          docker push "$IMAGE:v0.1.1-preview1"
+          docker logout ghcr.io
