@@ -136,6 +136,8 @@ The package version is 0.1.1; unchanged MCP runtime metadata still reports serve
 
 ## Choose a verified client example
 
+**Installation platform:** the fully hashed Python wheel locks record CPython 3.13.5/macOS arm64; they are not universal Linux/Windows locks. See [environment and lock-file scope](CLIENT_INSTALLATION.md) before copying an installation command on another platform. Other platforms were not tested.
+
 These client/tool-invocation examples live in GitHub source and were added after the immutable v0.1.1 development archive. Download the linked example files separately; install the unchanged `98d24faf...` archive using the explicit URL above. The examples are not additional files inside that archive and do not imply npm registry publication.
 
 | Client | Versions actually checked | What the example checks | Immutable source |
@@ -153,3 +155,7 @@ These client/tool-invocation examples live in GitHub source and were added after
 Use separate client environments and each example's lock file: some Python examples use MCP 1.x, while FastMCP and Agent Framework use MCP 2.x. Every linked guide documents prerequisites, synthetic inputs, observed output/error handling and its exact validation limits. Semantic Kernel's current upstream recommends Microsoft Agent Framework 1.0 as its successor; the SK example does not test Agent Framework.
 
 These runs configured no model and made no provider-data or paid requests. Free local installation/discovery/schema/preview is not free data execution: actual API data needs your own account/key and prepaid balance. The archive still contains the fixed 197-operation `2026-11-23.2` snapshot; consult current official docs/pricing before execution. Hosted OAuth, model/agent selection, desktop approval UI and live provider delivery are outside these example checks.
+
+## Local HTTP planning example
+
+The separately verified [FastAPI planning API](https://github.com/aistudio12/socialmediascraper-mcp-node/tree/b5356f2d8c50a5915d2483441cf59d094c29df97/examples/fastapi-planner) adds three local HTTP planning paths, real MCP lifespan ownership, native body limits and ASGI/Uvicorn checks. It exposes no paid execution route, made no provider calls, and was not deployed to the official website or a cloud service. This source example is separate from the nine client examples and the immutable development archive.
