@@ -1,0 +1,12 @@
+{
+  "name": "socialmediascraper-bun-preview-consumer",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "dependencies": { "@modelcontextprotocol/client": "2.4.0" },
+  "scripts": {
+    "check": "bun smoke.ts",
+    "compile": "bun build smoke.ts --compile --outfile sms-bun-preview"
+  }
+}
