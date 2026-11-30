@@ -25,6 +25,14 @@ docker pull ghcr.io/aistudio12/socialmediascraper-mcp-preview@sha256:40e5a9a8cf3
 
 Direct dependencies are pinned to `beeai-framework[mcp]==0.1.86` and `mcp==1.30.0`; compatible transitive versions can change in a fresh install. The manual CI workflow preserves its actual `pip freeze` list and argument-free audit as a 14-day artifact. This example does not install the Python SocialMediaScraper adapter into the same environment, whose MCP dependency belongs to another major version; it connects to the existing separate Node container over stdio.
 
+## A real schema compatibility issue
+
+The first cloud run failed before preview execution: BeeAI 0.1.86 converted the generic MCP `parameters` object into a Pydantic model that rejected the valid `parameters.handle` field as an extra input. Tool discovery and inspecting the operation succeeded, but a discovered generic preview wrapper was not usable as-is for this input. The failed run remains in the workflow history.
+
+The example now first checks that original rejection and that it produces no `tools/call`. It then supplies two small **consumer-side subclasses** of the genuine `MCPTool`, overriding only the public `input_schema` property with explicit Pydantic models. Those models allow a parameter dictionary, require the synthetic idempotency key, and restrict `operation_id` to `tiktok_profile`. The inherited BeeAI execution, error handling, retries, and parsing are still used. Neither the installed BeeAI SDK nor the server's original schema is patched.
+
+This deliberately tests previews for one selected operation, not 197 generated operation-specific BeeAI tools. The nested parameter dictionary preserves keys so the server can reject an unknown operation parameter. It is not an excuse to disable all validation or claim compatibility with every schema/version.
+
 ## Input and output
 
 The genuine `MCPTool` wrappers are constructed from an initialized `mcp.ClientSession`. Their lifetime stays inside the session and transport context managers. The script calls `search_operations`, `inspect_operation`, and `preview_request` using synthetic inputs such as:
@@ -37,7 +45,7 @@ The genuine `MCPTool` wrappers are constructed from an initialized `mcp.ClientSe
 }
 ```
 
-With the default smart parsing, the output's `result` is expected to be a dictionary whose `request_sent` is the JSON boolean `false`, and whose cost fields are dated metadata. `get_text_content()` must preserve that boolean when serialized. A separate wrapper with `smart_parsing=False` retains MCP text-content blocks; the consumer must parse the block's text explicitly.
+With the default smart parsing, the output's `result` is expected to be a dictionary whose `request_sent` is the JSON boolean `false`, and whose cost fields are dated metadata. `get_text_content()` must preserve that boolean when serialized. A separate consumer-side profile wrapper with `smart_parsing=False` retains MCP text-content blocks; the consumer must parse the block's text explicitly.
 
 The checks distinguish missing required tool-level input from server-side operation/parameter errors. `ToolRunOptions(retry_options=RetryOptions(max_retries=0))` avoids multiplying failed calls. A diagnostic `execute_request` call uses synthetic confirmation fields and must still fail with an execution-disabled error. No actual data request is intended or permitted by the fixed entrypoint.
 

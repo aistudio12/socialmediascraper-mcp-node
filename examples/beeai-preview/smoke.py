@@ -6,12 +6,41 @@ import os
 from pathlib import Path
 import subprocess
 import sys
+from typing import Any, Literal
 
 import socket_guard  # Install diagnostic before importing third-party packages.
 from beeai_framework.tools import ToolError, ToolInputValidationError
 from beeai_framework.tools.mcp import MCPTool
 from beeai_framework.tools.types import RetryOptions, ToolRunOptions
 from mcp import ClientSession, StdioServerParameters, stdio_client
+from pydantic import BaseModel, ConfigDict, StrictStr
+
+# Consumer-side schema adapters for the one profile operation exercised here.
+# The SDK/server schemas are not changed. Nested parameter validation remains server-side.
+class ProfilePreviewInput(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    operation_id: Literal["tiktok_profile"]
+    parameters: dict[str, Any]
+    idempotency_key: StrictStr
+
+
+class ProfileExecutionInput(ProfilePreviewInput):
+    confirmed_unit_usd: str | float
+    confirmed_price_version: StrictStr
+    confirm_paid_request: Literal[True]
+
+
+class ProfilePreviewTool(MCPTool):
+    @property
+    def input_schema(self):
+        return ProfilePreviewInput
+
+
+class ProfileExecutionTool(MCPTool):
+    @property
+    def input_schema(self):
+        return ProfileExecutionInput
+
 
 checks = 0
 AUDIT = Path("beeai-audit.json").resolve()
@@ -56,7 +85,13 @@ async def main():
             inspected = await tools["inspect_operation"].run({"operation_id": "tiktok_profile"}, OPTIONS)
             check("handle" in inspected.result["input_schema"]["properties"], "Operation-specific schema retained")
             args = {"operation_id": "tiktok_profile", "parameters": {"handle": "synthetic_handle"}, "idempotency_key": "beeai-synthetic-001"}
-            preview = await tools["preview_request"].run(args, OPTIONS)
+            before = len(calls())
+            await rejects(tools["preview_request"], args, ToolInputValidationError)
+            check(len(calls()) == before, "Original generic schema rejects parameters.handle before tools/call")
+            info = {tool.name: tool for tool in (await session.list_tools()).tools}
+            preview_tool = ProfilePreviewTool(session, info["preview_request"])
+            execution_tool = ProfileExecutionTool(session, info["execute_request"])
+            preview = await preview_tool.run(args, OPTIONS)
             check(isinstance(preview.result, dict), "Smart parsing produces a dictionary")
             check(preview.result["request_sent"] is False, "Synthetic preview remains offline")
             check("estimated_unit_usd" in preview.result and bool(preview.result["price_version"]), "Dated cost metadata retained")
@@ -68,14 +103,14 @@ async def main():
             await rejects(tools["inspect_operation"], {"operation_id": "synthetic_unknown_operation"}, ToolError)
             check(len(calls()) == before + 1, "Server operation error is one call, no retry")
             before = len(calls())
-            await rejects(tools["preview_request"], {**args, "parameters": {"handle": "synthetic_handle", "unknown_field": True}}, ToolError)
+            await rejects(preview_tool, {**args, "parameters": {"handle": "synthetic_handle", "unknown_field": True}}, ToolError)
             check(len(calls()) == before + 1, "Operation parameter error reaches server exactly once")
             before = len(calls())
-            error = await rejects(tools["execute_request"], {**args, "confirmed_unit_usd": preview.result["estimated_unit_usd"], "confirmed_price_version": preview.result["price_version"], "confirm_paid_request": True}, ToolError)
+            error = await rejects(execution_tool, {**args, "confirmed_unit_usd": preview.result["estimated_unit_usd"], "confirmed_price_version": preview.result["price_version"], "confirm_paid_request": True}, ToolError)
             check("disabled" in str(error).lower(), "Fixed container entrypoint refuses execution")
             check(len(calls()) == before + 1, "Refused execution not retried")
-            raw_tools = {tool.name: tool for tool in await MCPTool.from_client(session, smart_parsing=False)}
-            raw = await raw_tools["preview_request"].run(args, OPTIONS)
+            raw_tool = ProfilePreviewTool(session, info["preview_request"], smart_parsing=False)
+            raw = await raw_tool.run(args, OPTIONS)
             check(isinstance(raw.result, list), "Disabling smart parsing keeps content blocks")
             check(json.loads(raw.result[0].text)["request_sent"] is False, "Raw content is still a synthetic offline plan")
             check(calls() == ["search_operations", "inspect_operation", "preview_request", "inspect_operation", "preview_request", "execute_request", "preview_request"], "Exactly seven MCP calls in expected order")
