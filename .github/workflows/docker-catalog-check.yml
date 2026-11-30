@@ -1,0 +1,47 @@
+name: Docker catalog preview validation
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  official-checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: docker/mcp-registry
+          ref: 7acac061940d9b3d6bbfc7dd26b1e9c2ee17b15c
+          path: .ci/mcp-registry
+          persist-credentials: false
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.26.x'
+          cache: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install hash-verified official Task CLI
+        run: |
+          curl -fsSL https://github.com/go-task/task/releases/download/v3.54.0/task_linux_amd64.tar.gz -o "$RUNNER_TEMP/task.tar.gz"
+          printf '680859dbb4d881a9c72d4d9a8f510825450849af8567deacd7302c01124416fb  %s\n' "$RUNNER_TEMP/task.tar.gz" | sha256sum -c -
+          mkdir -p "$RUNNER_TEMP/sms-task-bin"
+          tar -xzf "$RUNNER_TEMP/task.tar.gz" -C "$RUNNER_TEMP/sms-task-bin" task
+          echo "$RUNNER_TEMP/sms-task-bin" >> "$GITHUB_PATH"
+      - name: Stage only the proposed definition and readme
+        run: |
+          mkdir -p .ci/mcp-registry/servers/socialmediascraper-preview
+          cp examples/docker-catalog/server.yaml examples/docker-catalog/readme.md .ci/mcp-registry/servers/socialmediascraper-preview/
+      - name: Validate with the unmodified official command
+        working-directory: .ci/mcp-registry
+        run: task validate -- --name socialmediascraper-preview
+      - name: Pull the public community image and discover real MCP tools
+        working-directory: .ci/mcp-registry
+        run: task build -- --tools --pull-community socialmediascraper-preview
+      - name: Generate the single-server test catalog
+        working-directory: .ci/mcp-registry
+        run: |
+          task catalog -- socialmediascraper-preview
+          go run "$GITHUB_WORKSPACE/examples/docker-catalog/catalog-proof.go" catalogs/socialmediascraper-preview/catalog.yaml
+          echo DOCKER_OFFICIAL_CATALOG_CHECKS_OK
