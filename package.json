@@ -1,17 +1,56 @@
 {
   "name": "socialmediascraper-mcp",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Native Node.js MCP adapter for SocialMediaScraper: discover, inspect, preview and explicitly opt into single paid data requests.",
   "type": "module",
-  "bin": {"socialmediascraper-mcp": "src/cli.js"},
-  "exports": {".": "./src/server.js"},
-  "files": ["src/", "catalog/", "README.md", "PRIVACY.md", "SECURITY.md", "PUBLICATION_STATUS.md", "PROVENANCE.json", "LICENSE"],
-  "engines": {"node": ">=20"},
-  "scripts": {"test": "node --test test/*.test.js"},
+  "bin": {
+    "socialmediascraper-mcp": "src/cli.js"
+  },
+  "exports": {
+    ".": "./src/server.js"
+  },
+  "files": [
+    "src/",
+    "catalog/",
+    "README.md",
+    "PRIVACY.md",
+    "SECURITY.md",
+    "PUBLICATION_STATUS.md",
+    "PROVENANCE.json",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  },
   "license": "MIT",
   "homepage": "https://socialmediascraper.org/",
-  "keywords": ["mcp", "socialmediascraper", "social-media", "api", "research"],
-  "publishConfig": {"access": "public", "registry": "https://registry.npmjs.org/"},
-  "dependencies": {"@modelcontextprotocol/server": "2.4.0", "ajv": "8.20.0", "zod": "4.6.7"},
-  "devDependencies": {"@modelcontextprotocol/client": "2.4.0"}
+  "keywords": [
+    "mcp",
+    "socialmediascraper",
+    "social-media",
+    "api",
+    "research"
+  ],
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/server": "2.4.0",
+    "ajv": "8.20.0",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/client": "2.4.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/aistudio12/socialmediascraper-mcp-node.git"
+  },
+  "bugs": {
+    "url": "https://github.com/aistudio12/socialmediascraper-mcp-node/issues"
+  }
 }

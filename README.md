@@ -1,6 +1,8 @@
 # SocialMediaScraper MCP — native Node.js adapter
 
-Public source for a local development package, **not published to npm**. The proposed npm name is `socialmediascraper-mcp`; a Registry 404 at preparation time is not a reservation. No `npx socialmediascraper-mcp` registry installation is claimed to work yet.
+[SocialMediaScraper](https://socialmediascraper.org/) provides the data API used by this MIT native Node.js adapter. Source is public at [aistudio12/socialmediascraper-mcp-node](https://github.com/aistudio12/socialmediascraper-mcp-node). Version 0.1.1 changes packaging metadata and documentation only; the original 0.1.0 GitHub development release remains separate and unchanged.
+
+Registry availability is separate from source or a development release. This 0.1.1 package was prepared as a local release candidate on 2026-11-30; check the [npm package page](https://www.npmjs.com/package/socialmediascraper-mcp) for actual published versions before using a registry installation. That page or a prior 404 does not reserve a name or prove this candidate has been published.
 
 This MIT-licensed adapter exposes four MCP tools to a local MCP host using the official TypeScript MCP SDK v2.4.0. Runtime code is native JavaScript/Node.js: it does not launch Python, install a Python client, or proxy commands through a shell. The bundled, versioned catalog contains 197 SocialMediaScraper customer operations across public profiles, posts, comments, transcripts and other social research workflows. Account/internal endpoints are excluded.
 
@@ -8,7 +10,7 @@ The adapter code is free. **SocialMediaScraper data requests require your own cu
 
 ## Requirements and local installation
 
-Node.js **20 or newer** (official SDK minimum). Tested here on Node 22.22.3; Node 20 itself and desktop MCP host apps have not been tested. No global installs are required.
+This package and the installed official SDK v2.4.0 declare Node.js **>=20**. Tested here on Node 22.22.3; Node 20 itself and desktop MCP host apps have not been tested. No global installs are required.
 
 From the source directory:
 
@@ -21,7 +23,7 @@ npm pack --ignore-scripts
 To install the prepared tarball in a local host project:
 
 ```sh
-npm install --ignore-scripts /absolute/path/socialmediascraper-mcp-0.1.0.tgz
+npm install --ignore-scripts /absolute/path/socialmediascraper-mcp-0.1.1.tgz
 ```
 
 Configure an MCP host to launch the local installed CLI with a Node >=20 executable:
@@ -103,6 +105,12 @@ USD arithmetic uses 9-decimal integer units. Before any network await, a synchro
 
 24 Node tests cover the 197 schema/price snapshots, parameter validation, exact arithmetic, concurrent reservations, duplicate attempts, opt-in/confirmation failures, bounded mocked HTTPS, redirect refusal, deadline, response truncation and redaction. A genuine SDK v2 client launches the genuine SDK v2 server over stdio, lists all four tools, calls offline tools, verifies disabled execution and performs an enabled execution through a **test-only HTTPS mock**. The mock is excluded from the npm tarball. No real paid API query or desktop-host end-to-end test has been performed.
 
-See [PROVENANCE.json](PROVENANCE.json), [PRIVACY.md](PRIVACY.md), [SECURITY.md](SECURITY.md) and [PUBLICATION_STATUS.md](PUBLICATION_STATUS.md). Source repository: https://github.com/aistudio12/socialmediascraper-mcp-node . No npm registry publication is implied by this repository. The existing Python implementation is a source reference, not the runtime dependency: https://github.com/aistudio12/socialmediascraper-mcp .
+See [PROVENANCE.json](PROVENANCE.json), [PRIVACY.md](PRIVACY.md), [SECURITY.md](SECURITY.md) and [PUBLICATION_STATUS.md](PUBLICATION_STATUS.md). Source repository: https://github.com/aistudio12/socialmediascraper-mcp-node . Repository availability alone does not establish npm registry availability. After a version is actually listed, a registry install is `npm install --ignore-scripts socialmediascraper-mcp@0.1.1`; until then use the verified local tarball or source instructions above. The existing Python implementation is a source reference, not the runtime dependency: https://github.com/aistudio12/socialmediascraper-mcp .
 
 Official SDK dependencies have their own licenses (SDK v2 Apache-2.0); this project's source and copied SocialMediaScraper catalog are MIT. npm resolves dependency licenses with their respective packages.
+
+## Source snapshot and package identity
+
+The unchanged catalog is a fixed 197-operation snapshot labeled `2026-11-23.2` (SHA-256 `e58d0cbcded712fe170c92605f6f15e8758f7ba9efbd29e4ce11a0aaeaae0810`). A later official schema can retain the same label and operation count while changing fields, optional `x-price-version` headers or response codes. This adapter does not automatically consume those additions or send a price-lock header. Recheck [current API documentation](https://socialmediascraper.org/docs/), [operations](https://socialmediascraper.org/apis/), [OpenAPI](https://socialmediascraper.org/openapi.json) and [pricing](https://socialmediascraper.org/pricing) before paid execution. Free installation and offline preview do not include free API data.
+
+The package version is 0.1.1; unchanged MCP runtime metadata still reports server version 0.1.0. That known difference is retained to avoid changing previously verified runtime code in this packaging revision. `PROVENANCE.json` records the original dated preparation observation; its then-unpublished repository/package fields are historical, not the current distribution status.
