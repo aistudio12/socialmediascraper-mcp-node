@@ -1,0 +1,4 @@
+# Resolve an environment-specific wheel/hash lock on other platforms.
+a2a-sdk[http-server]==1.4.0
+mcp==2.3.0
+uvicorn==0.55.0
