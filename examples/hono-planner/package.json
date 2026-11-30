@@ -1,0 +1,17 @@
+{
+  "name": "socialmediascraper-hono-planning-example",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test verify_hono.test.mjs"
+  },
+  "dependencies": {
+    "hono": "4.13.23",
+    "@modelcontextprotocol/client": "2.4.0"
+  }
+}
