@@ -1,6 +1,6 @@
 FROM node:22-bookworm-slim
 LABEL org.opencontainers.image.title="SocialMediaScraper offline MCP preview"
-LABEL org.opencontainers.image.description="Pinned MIT adapter, 197 dated operations; paid execution permanently disabled in this image"
+LABEL org.opencontainers.image.description="Pinned MIT adapter, 197 dated operations; shipped entrypoint disables paid execution"
 LABEL org.opencontainers.image.source="https://github.com/aistudio12/socialmediascraper-mcp-node"
 LABEL org.opencontainers.image.url="https://socialmediascraper.org/"
 LABEL org.opencontainers.image.licenses="MIT"

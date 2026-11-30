@@ -4,7 +4,7 @@ Maintainer: SocialMediaScraper. Original AI-assisted MIT wrapper. [Website](http
 
 This image packages the actual Node v0.1.1 development-release adapter, verified with SHA-256 `98d24faf67114de1596645e40f5808fe514c0acec27a0b8c410aa735439fcc0e`. It is a **local stdio server with a fixed preview-only entrypoint**, not a hosted MCP endpoint, a new npm-registry publication, or Docker MCP Catalog approval.
 
-The bundled dated catalog has 197 operations. The four Node tools are `search_operations`, `inspect_operation`, `preview_request`, and `execute_request`. In this image, `execute_request` is permanently disabled by the entrypoint's explicit configuration. Setting paid-execution environment variables will not enable it. The separate source adapter has different opt-in execution capabilities; do not confuse those with this image.
+The bundled dated catalog has 197 operations. The four Node tools are `search_operations`, `inspect_operation`, `preview_request`, and `execute_request`. With the shipped entrypoint, `execute_request` is disabled by its explicit configuration. Setting paid-execution environment variables will not enable it. The underlying adapter code retains opt-in execution capabilities. Overriding or modifying this entrypoint is outside this preview configuration; the container is not an authorization boundary against someone who controls its command or filesystem.
 
 ## Build and run
 
@@ -40,6 +40,6 @@ The image and test-only SDK client have separate dependency trees. The wrapper r
 
 ## Costs and limits
 
-MIT client/wrapper code is free. GHCR public image distribution is a separate service under GitHub's current terms. Your runtime's hosting/storage/network can have its own costs. This image has no data-execution path; actual SocialMediaScraper retrieval outside it requires a separately authorized funded account and may be charged.
+MIT client/wrapper code is free. GHCR public image distribution is a separate service under GitHub's current terms. Your runtime's hosting/storage/network can have its own costs. The shipped preview entrypoint does not execute data requests; actual SocialMediaScraper retrieval outside that configuration requires a separately authorized funded account and may be charged.
 
 This is a dated request/price catalog, not a live quote or account-level spending cap. Compare current OpenAPI before any separately implemented execution; equal version labels do not establish byte-identical metadata. The container does not refresh its catalog, scrape data, retry requests, paginate or top up an account. Supplied search text and identifiers appear in preview output, so use synthetic non-sensitive inputs. The [20 task guides](https://github.com/aistudio12/socialmediascraper-mcp/blob/724ae6103d7f12b5212e3e60ad5399f2b64fd36e/docs/skills/index.md) explain broader research tasks and execution boundaries.
