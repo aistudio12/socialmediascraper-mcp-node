@@ -1,0 +1,2 @@
+fastmcp-slim[client]==4.2.6
+mcp==2.3.0
