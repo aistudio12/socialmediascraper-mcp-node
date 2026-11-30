@@ -1,0 +1,36 @@
+name: BeeAI MCP preview compatibility
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  python-tools:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Install exact direct dependencies in isolated environment
+        working-directory: examples/beeai-preview
+        run: |
+          python -m venv .venv
+          .venv/bin/python -m pip install --only-binary=:all: --disable-pip-version-check -r requirements.txt
+          .venv/bin/python -m pip check
+          .venv/bin/python -m pip freeze > tested-dependencies.txt
+      - name: Anonymous image pull and actual BeeAI MCPTool calls
+        working-directory: examples/beeai-preview
+        run: |
+          export DOCKER_CONFIG="$(mktemp -d)"
+          docker pull ghcr.io/aistudio12/socialmediascraper-mcp-preview@sha256:40e5a9a8cf32412ad04128d8b7176b04261ac8a72e9fba27d9090740c3cd2862
+          .venv/bin/python smoke.py
+      - name: Preserve tested dependency list and argument-free protocol audit
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: beeai-preview-test-evidence
+          path: |
+            examples/beeai-preview/tested-dependencies.txt
+            examples/beeai-preview/beeai-audit.json
+          retention-days: 14
