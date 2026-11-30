@@ -1,0 +1,35 @@
+name: Anonymous public MCP image check
+on:
+  workflow_dispatch:
+    inputs:
+      digest:
+        description: Exact already-published SHA-256 digest (sha256:...)
+        type: string
+        required: true
+permissions:
+  contents: read
+jobs:
+  anonymous-pull:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install test-only actual SDK client
+        working-directory: examples/container
+        run: npm install --ignore-scripts --no-audit --no-fund
+      - name: Pull exact digest with empty Docker credentials and test stdio
+        working-directory: examples/container
+        env:
+          IMAGE_DIGEST: ${{ inputs.digest }}
+        run: |
+          if ! printf '%s' "$IMAGE_DIGEST" | grep -Eq '^sha256:[0-9a-f]{64}$'; then exit 1; fi
+          SMS_PULL_DOCKER_CONFIG="$(mktemp -d)"
+          export DOCKER_CONFIG="$SMS_PULL_DOCKER_CONFIG"
+          IMAGE="ghcr.io/aistudio12/socialmediascraper-mcp-preview@$IMAGE_DIGEST"
+          docker pull "$IMAGE"
+          docker image inspect "$IMAGE" --format 'Pulled platform={{.Os}}/{{.Architecture}} user={{.Config.User}} digest={{json .RepoDigests}}'
+          node smoke.mjs "$IMAGE"
+          printf 'PUBLIC_IMAGE_ANONYMOUS_PULL_OK %s\n' "$IMAGE_DIGEST"

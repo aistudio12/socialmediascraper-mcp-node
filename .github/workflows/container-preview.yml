@@ -22,6 +22,20 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Configure documented Google public-image cache
+        run: |
+          python3 - <<'PYCONFIG'
+          import json, os
+          from pathlib import Path
+          source=Path("/etc/docker/daemon.json")
+          data=json.loads(source.read_text()) if source.exists() else {}
+          mirrors=data.get("registry-mirrors",[])
+          data["registry-mirrors"]=["https://mirror.gcr.io"]+[x for x in mirrors if x!="https://mirror.gcr.io"]
+          Path(os.environ["RUNNER_TEMP"],"sms-docker-daemon.json").write_text(json.dumps(data))
+          PYCONFIG
+          sudo cp "$RUNNER_TEMP/sms-docker-daemon.json" /etc/docker/daemon.json
+          sudo systemctl restart docker
+          docker info --format 'Registry mirrors={{json .RegistryConfig.Mirrors}}'
       - name: Build verified release image
         run: |
           docker build --pull --label "org.opencontainers.image.revision=$GITHUB_SHA" -t "$IMAGE:build-$GITHUB_SHA" examples/container
