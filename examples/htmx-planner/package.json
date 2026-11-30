@@ -1,0 +1,14 @@
+{
+  "name": "socialmediascraper-htmx-source-example",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "htmx.org": "2.0.11",
+    "@modelcontextprotocol/client": "2.4.0"
+  }
+}

@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>SocialMediaScraper htmx planner</title>
+<script src="/vendor/htmx.js" defer></script><script type="module" src="/events.mjs"></script>
+<style>body{font:16px system-ui;max-width:960px;margin:2rem auto;padding:1rem}label{display:block;margin:.5rem 0}textarea{width:90%;height:5rem}pre{white-space:pre-wrap;overflow-wrap:anywhere}form{border:1px solid #bbb;padding:1rem;margin:1rem 0}.htmx-request{opacity:.65}</style></head>
+<body><h1>Local request planning with htmx</h1>
+<p><a href="https://socialmediascraper.org/">SocialMediaScraper — socialmediascraper.org</a> · <a href="https://socialmediascraper.org/docs/">API documentation</a> · <a href="https://socialmediascraper.org/pricing/">Current pricing</a></p>
+<p>Free local catalog/schema/preview. Synthetic input only. Live API data requires your own key and prepaid credits. No execution route.</p>
+<main id="planner" hx-target="#result" hx-swap="innerHTML" hx-sync="#planner:drop" hx-disabled-elt="#planner button">
+<form hx-get="/fragment/catalog"><label>Operation search <input id="query" name="query" value="tiktok" maxlength="200"></label><button id="search" type="submit">Search local catalog</button></form>
+<form hx-get="/fragment/operation"><label>Operation ID <input id="inspect-id" name="operation_id" value="tiktok_profile" required maxlength="100"></label><button id="inspect" type="submit">Inspect schema</button></form>
+<form hx-post="/fragment/preview"><label>Operation ID <input id="preview-id" name="operation_id" value="tiktok_profile" required maxlength="100"></label><label>Synthetic parameter JSON <textarea id="parameters" name="parameters">{"handle":"synthetic_example"}</textarea></label><button id="preview" type="submit">Preview only</button></form>
+<p id="status" role="status">Ready. No request sent.</p><div id="result" aria-live="polite"></div>
+</main></body></html>
