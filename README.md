@@ -10,6 +10,18 @@ This MIT-licensed adapter exposes four MCP tools to a local MCP host using the o
 
 The adapter code is free. **SocialMediaScraper data requests require your own customer API key and prepaid balance; per-operation charges apply.** Open source adapter code does not make the hosted service or its data free. Catalog statuses and prices are historical metadata, not proof of live service availability or a live quote.
 
+## Preview-only OCI image (separate entrypoint)
+
+The [GHCR package](https://github.com/aistudio12/socialmediascraper-mcp-node/pkgs/container/socialmediascraper-mcp-preview) publishes tag `v0.1.1-preview1` and the immutable runtime digest below. No `latest` tag is claimed. This image uses the hash-verified Node v0.1.1 development archive and the four-tool, 197-operation dated catalog, but its shipped entrypoint explicitly disables execution and ignores paid-execution environment settings. The ordinary Node client instructions below describe a different opt-in configuration. Overriding or modifying the image entrypoint is outside this preview configuration.
+
+```sh
+docker run --rm -i --network=none --read-only --cap-drop=ALL --security-opt=no-new-privileges ghcr.io/aistudio12/socialmediascraper-mcp-preview@sha256:40e5a9a8cf32412ad04128d8b7176b04261ac8a72e9fba27d9090740c3cd2862
+```
+
+A compatible container runtime and stdio MCP client are required; no account/API key is required for this configuration. Review the [container build, configuration, checks and limits](https://github.com/aistudio12/socialmediascraper-mcp-node/tree/df83c8c6fdf4228aabbfcefd19ab9727c5f3b372/examples/container). Free MIT planning is separate from paid data retrieval. This is not Docker MCP Catalog approval or a hosted endpoint. Build/dependency downloads require network access; the documented invocation disables external container networking. No model, hosted OAuth or paid data call was tested.
+
+Actual Ubuntu checks passed for `linux/amd64`: [build and publish](https://github.com/aistudio12/socialmediascraper-mcp-node/actions/runs/46527172024/job/142231164555), then [a fresh anonymous digest pull and 11 real SDK stdio checks](https://github.com/aistudio12/socialmediascraper-mcp-node/actions/runs/46527539193/job/142232483075) with an empty Docker credentials directory. Runtime containers used disabled external networking and no provider key. Other architectures, desktop MCP clients and hosted/data execution were not tested. The old `9d08...` metadata is an in-toto provenance attachment, not a runnable image; use only the runtime digest above.
+
 ## Requirements and local installation
 
 This package and the installed official SDK v2.4.0 declare Node.js **>=20**. Tested here on Node 22.22.3; Node 20 itself and desktop MCP host apps have not been tested. No global installs are required.
