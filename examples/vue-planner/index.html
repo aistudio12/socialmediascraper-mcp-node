@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SocialMediaScraper Vue offline planner</title>
+  <style>
+    body{font:16px system-ui;max-width:70ch;margin:2rem auto;padding:0 1rem;line-height:1.5;color:#17212b}
+    label{display:block;margin:1rem 0 .25rem}input,textarea,button{font:inherit;padding:.5rem;box-sizing:border-box}
+    input,textarea{width:100%}button{margin:.75rem 0}pre{white-space:pre-wrap;overflow-wrap:anywhere;padding:1rem;background:#f2f5f8}
+    [v-cloak]{display:none}.error{color:#a01818}
+  </style>
+</head>
+<body>
+  <h1>SocialMediaScraper offline planning</h1>
+  <p><a href="https://socialmediascraper.org/">socialmediascraper.org</a> · <a href="https://socialmediascraper.org/docs/">API docs</a> · <a href="https://socialmediascraper.org/pricing/">Current pricing</a></p>
+  <p>Free local preview. Real API data requires your own credentials and prepaid credits. Use synthetic values only; never paste a key.</p>
+  <main id="app" v-cloak>
+    <section>
+      <h2>Explore the bundled catalog</h2>
+      <label for="query">Catalog query</label><input id="query" v-model="query" maxlength="200">
+      <button id="search" @click="search" :disabled="busy">Search catalog</button>
+    </section>
+    <section>
+      <h2>Inspect before previewing</h2>
+      <label for="operation">Operation ID</label><input id="operation" v-model="operationId" maxlength="100">
+      <button id="inspect" @click="inspect" :disabled="busy">Inspect operation</button>
+      <label for="parameters">Synthetic JSON parameters</label><textarea id="parameters" v-model="parameters" rows="4" maxlength="8192"></textarea>
+      <button id="preview" @click="preview" :disabled="busy">Preview only</button>
+    </section>
+    <p id="status" role="status">{{ busy ? 'Planning locally…' : 'Ready — no data execution control' }}</p>
+    <p id="error" role="alert" class="error" v-if="error">{{ error }}</p>
+    <pre id="result">{{ formatted }}</pre>
+  </main>
+  <script type="module" src="/client.mjs"></script>
+</body>
+</html>
