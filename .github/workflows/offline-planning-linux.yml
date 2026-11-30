@@ -1,0 +1,108 @@
+name: Offline planning Linux verification
+
+# Manual, public-repository standard runner only; no publish or deployment.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: offline-planning-linux
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    if: github.repository == 'aistudio12/socialmediascraper-mcp-node'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      SOCIALMEDIASCRAPER_ENABLE_PAID_REQUESTS: 'false'
+      SOCIALMEDIASCRAPER_PROCESS_BUDGET_USD: '0'
+      SOCIALMEDIASCRAPER_API_KEY: ''
+      PYTHONDONTWRITEBYTECODE: '1'
+      PIP_CONFIG_FILE: /dev/null
+      PIP_DISABLE_PIP_VERSION_CHECK: '1'
+      OTEL_SDK_DISABLED: 'true'
+    steps:
+      - name: Check out the exact previously published example
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          ref: f68e2074cee562bf5307a8925d5a503b4fc4e06f
+          persist-credentials: false
+      - name: Set up the recorded Node version without dependency caching
+        uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
+        with:
+          node-version: '22.22.3'
+      - name: Set up the recorded Python version without dependency caching
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.13.5'
+      - name: Install the exact public development archive in a temporary prefix
+        shell: bash
+        run: |
+          set -euo pipefail
+          : > "$RUNNER_TEMP/empty-user.npmrc"
+          : > "$RUNNER_TEMP/empty-global.npmrc"
+          curl --fail --location --proto '=https' --tlsv1.2 \
+            https://github.com/aistudio12/socialmediascraper-mcp-node/releases/download/v0.1.1/socialmediascraper-mcp-0.1.1.tgz \
+            --output "$RUNNER_TEMP/socialmediascraper-mcp-0.1.1.tgz"
+          echo "98d24faf67114de1596645e40f5808fe514c0acec27a0b8c410aa735439fcc0e  $RUNNER_TEMP/socialmediascraper-mcp-0.1.1.tgz" | sha256sum --check --strict
+          mkdir -p "$RUNNER_TEMP/node-planner"
+          env -u NPM_TOKEN -u NODE_AUTH_TOKEN npm install \
+            --prefix "$RUNNER_TEMP/node-planner" \
+            --cache "$RUNNER_TEMP/npm-cache" \
+            --userconfig "$RUNNER_TEMP/empty-user.npmrc" \
+            --globalconfig "$RUNNER_TEMP/empty-global.npmrc" \
+            --registry https://registry.npmjs.org/ \
+            --ignore-scripts --no-audit --no-fund \
+            "$RUNNER_TEMP/socialmediascraper-mcp-0.1.1.tgz"
+          node --version
+          npm --version
+      - name: Resolve a Linux-specific environment from the four direct versions
+        working-directory: examples/fastapi-planner
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m venv "$RUNNER_TEMP/planner-venv"
+          "$RUNNER_TEMP/planner-venv/bin/python" -m pip install \
+            --index-url https://pypi.org/simple --only-binary=:all: \
+            --no-cache-dir --no-compile \
+            --report "$RUNNER_TEMP/linux-pip-install-report.json" \
+            -r requirements.in
+          "$RUNNER_TEMP/planner-venv/bin/python" -m pip check
+          "$RUNNER_TEMP/planner-venv/bin/python" -m pip freeze
+          "$RUNNER_TEMP/planner-venv/bin/python" -c 'import sys, platform; print(sys.version); print(platform.platform()); print(platform.machine())'
+          # The macOS wheel-hash reference lock is deliberately not used on Linux.
+      - name: Run genuine ASGI and loopback HTTP checks against the stdio MCP server
+        working-directory: examples/fastapi-planner
+        shell: bash
+        run: |
+          set -euo pipefail
+          MCP_ENTRY="$(node -e 'const p=require("path");console.log(p.join(p.dirname(require.resolve("socialmediascraper-mcp",{paths:[process.argv[1]]})),"cli.js"))' "$RUNNER_TEMP/node-planner")"
+          set +e
+          "$RUNNER_TEMP/planner-venv/bin/python" verify_api.py \
+            --node "$(command -v node)" --cli "$MCP_ENTRY" \
+            --guard "$PWD/deny_network.mjs" \
+            > "$RUNNER_TEMP/linux-validation.json" \
+            2> "$RUNNER_TEMP/linux-validation-stderr.log"
+          check_exit=$?
+          set -e
+          cat "$RUNNER_TEMP/linux-validation.json"
+          cat "$RUNNER_TEMP/linux-validation-stderr.log"
+          test "$check_exit" -eq 0
+          "$RUNNER_TEMP/planner-venv/bin/python" -c 'import json, pathlib, sys; p=pathlib.Path(sys.argv[1]); r=json.loads((p/"linux-validation.json").read_text()); s=(p/"linux-validation-stderr.log").read_text(); assert r["python_external_socket_attempts"] == 0; assert r["provider_calls"] == r["paid_calls"] == r["model_calls"] == 0; assert r["execution_tool_called"] is False; assert s.count("offline_network_guard_blocked=0") == 2; assert s.count("offline_network_guard_blocked=") == 2' "$RUNNER_TEMP"
+      - name: Explain this run's scope
+        if: success()
+        shell: bash
+        run: |
+          cat >> "$GITHUB_STEP_SUMMARY" <<'SUMMARY'
+          ## SocialMediaScraper offline planning example
+          [Official website: socialmediascraper.org](https://socialmediascraper.org/) · [API documentation](https://socialmediascraper.org/docs/) · [Current prices](https://socialmediascraper.org/pricing/)
+
+          This one manual standard Ubuntu runner validates the pinned source example with Python 3.13.5 and Node 22.22.3. It resolves Linux wheels from the four direct versions, checks dependency consistency, and records installed versions in the job log. It does not make the macOS hash lock portable or establish Windows/other-version compatibility.
+
+          The real FastAPI ASGI and Uvicorn loopback tests discover four MCP tools, exercise only offline planning, verify input/body limits and closed sessions, and require zero external Python socket attempts and zero Node socket attempts. Setup downloads are separate from guarded runtime checks. No model, customer key, provider data call, paid execution, cloud deployment or registry publication is involved. The immutable Node v0.1.1 archive is a development release, not an npm registry package.
+
+          Free MIT adapter installation and offline preview do not include free data. Live API execution requires the customer's key, prepaid credits and current per-operation pricing. No cache or Actions artifact is uploaded by this workflow.
+          SUMMARY
