@@ -26,6 +26,10 @@ The Node archive SHA-256 is `98d24faf67114de1596645e40f5808fe514c0acec27a0b8c410
 
 Fresh setup downloads dependencies. The actual experiment created a fresh minimal private Python environment from 32 already downloaded, SHA-verified official wheels, passed `pip check`, and reused the previously installed, byte-verified Node archive. It downloaded no new dependency or model weights. The new Python environment contains no mcp-agent, SciPy or scikit-learn requirement. Installation and protocol execution are separate scopes.
 
+## Subsequent Linux verification
+
+The same immutable example suite subsequently passed on a standard **Ubuntu 24.04 x86_64** runner with Python 3.13.5 and Node 22.22.3. It resolved a separate 32-package Linux environment from the four direct versions, leaving the macOS wheel-hash lock unchanged. Actual ASGI and Uvicorn loopback checks, two genuine MCP sessions, input/body limits and zero external/provider/model/paid runtime calls were verified. [Linux installation, full scope and first-run correction](LINUX_VERIFICATION.md) · [Successful manual run](https://github.com/aistudio12/socialmediascraper-mcp-node/actions/runs/46486346616). This does not establish Windows or other-version compatibility.
+
 ## Serve the local example
 
 The same factory can be served with the already installed Uvicorn:
