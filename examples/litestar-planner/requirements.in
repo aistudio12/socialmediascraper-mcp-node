@@ -1,0 +1,5 @@
+# Direct versions actually checked; requirements.lock selects macOS arm64 CPython3.13 wheels.
+litestar==2.25.0
+mcp==2.3.0
+pydantic==2.14.4
+uvicorn==0.55.0
