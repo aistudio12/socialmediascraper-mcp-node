@@ -132,3 +132,21 @@ Official SDK dependencies have their own licenses (SDK v2 Apache-2.0); this proj
 The unchanged catalog is a fixed 197-operation snapshot labeled `2026-11-23.2` (SHA-256 `e58d0cbcded712fe170c92605f6f15e8758f7ba9efbd29e4ce11a0aaeaae0810`). A later official schema can retain the same label and operation count while changing fields, optional `x-price-version` headers or response codes. This adapter does not automatically consume those additions or send a price-lock header. Recheck [current API documentation](https://socialmediascraper.org/docs/), [operations](https://socialmediascraper.org/apis/), [OpenAPI](https://socialmediascraper.org/openapi.json) and [pricing](https://socialmediascraper.org/pricing) before paid execution. Free installation and offline preview do not include free API data.
 
 The package version is 0.1.1; unchanged MCP runtime metadata still reports server version 0.1.0. That known difference is retained to avoid changing previously verified runtime code in this packaging revision. `PROVENANCE.json` records the original dated preparation observation; its then-unpublished repository/package fields are historical, not the current distribution status.
+
+
+## Choose a verified client example
+
+These client/tool-invocation examples live in GitHub source and were added after the immutable v0.1.1 development archive. Download the linked example files separately; install the unchanged `98d24faf...` archive using the explicit URL above. The examples are not additional files inside that archive and do not imply npm registry publication.
+
+| Client | Versions actually checked | What the example checks | Immutable source |
+| --- | --- | --- | --- |
+| FastMCP Client | 4.2.6; MCP 2.3.0 | 4 tools, preview and disabled execution | [Install and run](https://github.com/aistudio12/socialmediascraper-mcp-node/tree/3cf13cf3b3241a4c14ba46e35b100dab764f21f4/examples/fastmcp) |
+| mcp-use MCPClient | 1.7.1; MCP 1.30.0 | Direct sessions without MCPAgent; telemetry disabled | [Install and run](https://github.com/aistudio12/socialmediascraper-mcp-node/tree/b33af969e4955c6409ec4f41b174ae74786b29f9/examples/mcp-use) |
+| Strands MCPClient | 1.68.0; MCP 1.30.0 | 4 discovered /3 filtered; filtering is not execution permission | [Install and run](https://github.com/aistudio12/socialmediascraper-mcp-node/tree/657b3ead965fadf086e00ce59fcf1ba1aeb82c49/examples/strands) |
+| Semantic Kernel (.NET) | Core 1.82.0; MCP.Core 2.4.0 | Real Kernel.InvokeAsync; success TextContent and isError envelopes | [Install and run](https://github.com/aistudio12/socialmediascraper-mcp-node/tree/347e8df4ab6922f7da8adfdf05a72f2b08a4c378/examples/semantic-kernel) |
+| Official C# MCP SDK | Core 2.4.0; .NET 10.0.103 | Standalone stdio client, no model; default execution refusal | [Install and run](https://github.com/aistudio12/socialmediascraper-mcp-node/tree/4ef4cbfdd3078682d791258d7b95a92e743aae16/examples/csharp) |
+| Haystack | 2.23.0; mcp-haystack 2.2.0 | Real MCPToolset/ToolInvoker; 2.23 pairing passed, initial 3.5.0 pairing failed | [Install and run](https://github.com/aistudio12/socialmediascraper-mcp-node/tree/8f57d88cec09952565e8a9a67ecf370701f34f0f/examples/haystack) |
+
+Use separate client environments and each example's lock file: some Python examples use MCP 1.x, while FastMCP uses MCP 2.x. Every linked guide documents prerequisites, synthetic inputs, observed output/error handling and its exact validation limits. Semantic Kernel's current upstream recommends Microsoft Agent Framework 1.0 as its successor; the SK example does not test Agent Framework.
+
+These runs configured no model and made no provider-data or paid requests. Free local installation/discovery/schema/preview is not free data execution: actual API data needs your own account/key and prepaid balance. The archive still contains the fixed 197-operation `2026-11-23.2` snapshot; consult current official docs/pricing before execution. Hosted OAuth, model/agent selection, desktop approval UI and live provider delivery are outside these example checks.
