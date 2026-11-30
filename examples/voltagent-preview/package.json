@@ -1,0 +1,15 @@
+{
+  "name": "socialmediascraper-voltagent-preview-example",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "scripts": { "test": "node --require ./network-guard.cjs smoke.mjs" },
+  "dependencies": {
+    "@voltagent/core": "2.11.1",
+    "@voltagent/logger": "2.0.2",
+    "@ai-sdk/provider-utils": "4.0.69",
+    "ai": "6.0.340",
+    "zod": "4.6.7"
+  }
+}
