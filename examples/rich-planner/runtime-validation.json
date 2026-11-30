@@ -1,0 +1,138 @@
+{
+  "at": "2026-11-30T23:55:09.206608+00:00",
+  "passed": true,
+  "python": "3.13.5",
+  "node": "22.22.3",
+  "rich": "15.0.0",
+  "mcpPythonSDK": "2.3.0",
+  "platform": "macOS arm64",
+  "environmentReused": true,
+  "freshDependencyInstallation": false,
+  "newDownloadBytes": 0,
+  "adapterSHA256": "98d24faf67114de1596645e40f5808fe514c0acec27a0b8c410aa735439fcc0e",
+  "adapterArchiveFilesMatched": 13,
+  "suite": {
+    "realCLI": true,
+    "cases": [
+      {
+        "arguments": [],
+        "pseudoTerminalStderr": false,
+        "exit": 0,
+        "childGuards": [
+          0
+        ],
+        "pythonNetworkAttempts": 0,
+        "stdoutSingleJSON": true
+      },
+      {
+        "arguments": [],
+        "pseudoTerminalStderr": true,
+        "exit": 0,
+        "childGuards": [
+          0
+        ],
+        "pythonNetworkAttempts": 0,
+        "stdoutSingleJSON": true
+      },
+      {
+        "arguments": [
+          "--json-only"
+        ],
+        "pseudoTerminalStderr": false,
+        "exit": 0,
+        "childGuards": [
+          0
+        ],
+        "pythonNetworkAttempts": 0,
+        "stdoutSingleJSON": true
+      },
+      {
+        "arguments": [
+          "--operation",
+          "unknown_operation_123"
+        ],
+        "pseudoTerminalStderr": false,
+        "exit": 2,
+        "childGuards": [
+          0
+        ],
+        "pythonNetworkAttempts": 0,
+        "stdoutSingleJSON": true
+      },
+      {
+        "arguments": [
+          "--parameters",
+          "<synthetic invalid JSON>"
+        ],
+        "pseudoTerminalStderr": false,
+        "exit": 2,
+        "childGuards": [],
+        "pythonNetworkAttempts": 0,
+        "stdoutSingleJSON": true
+      },
+      {
+        "arguments": [
+          "--parameters",
+          "<synthetic invalid JSON>"
+        ],
+        "pseudoTerminalStderr": false,
+        "exit": 2,
+        "childGuards": [],
+        "pythonNetworkAttempts": 0,
+        "stdoutSingleJSON": true
+      },
+      {
+        "arguments": [
+          "--parameters",
+          "<synthetic invalid JSON>"
+        ],
+        "pseudoTerminalStderr": false,
+        "exit": 2,
+        "childGuards": [],
+        "pythonNetworkAttempts": 0,
+        "stdoutSingleJSON": true
+      },
+      {
+        "arguments": [
+          "--parameters",
+          "<synthetic invalid JSON>"
+        ],
+        "pseudoTerminalStderr": false,
+        "exit": 2,
+        "childGuards": [],
+        "pythonNetworkAttempts": 0,
+        "stdoutSingleJSON": true
+      },
+      {
+        "arguments": [
+          "--parameters",
+          "<synthetic invalid JSON>"
+        ],
+        "pseudoTerminalStderr": false,
+        "exit": 2,
+        "childGuards": [],
+        "pythonNetworkAttempts": 0,
+        "stdoutSingleJSON": true
+      }
+    ],
+    "validModes": [
+      "pipe",
+      "pseudoTerminalStderr",
+      "jsonOnly"
+    ],
+    "mcpSessions": 4,
+    "sessionsClosedBeforeJSON": 4,
+    "forwardedTools": 11,
+    "invalidJSONInputsBeforeSpawn": 5,
+    "providerCalls": 0,
+    "modelCalls": 0,
+    "paidCalls": 0
+  },
+  "firstPseudoTerminalHarnessBackpressureCorrected": true,
+  "limits": [
+    "Previously installed task venv reused; no fresh installation claimed",
+    "No interactive human terminal or Windows/Linux claim; real OS pseudo-terminal stderr plus pipes",
+    "No model, hosted OAuth, provider or paid calls",
+    "Lifecycle closure only on normal tested success/input-rejection paths; no crash or kill guarantees"
+  ]
+}
