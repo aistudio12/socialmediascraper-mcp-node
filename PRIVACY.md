@@ -1,0 +1,9 @@
+# Privacy and data flow
+
+The three offline tools read the bundled catalog and user-supplied parameters locally. The adapter does not phone home, collect analytics, use cookies or persist research output to disk. MCP tool arguments/results are visible to the caller's host and may be handled, stored or forwarded by that host/model under its own policies.
+
+Only an explicitly enabled `execute_request` sends a network request: operation parameters, the customer's `x-api-key` authentication header, `Idempotency-Key` and minimal request metadata go to https://socialmediascraper.org/ . GET parameters are in that official server's URL; POST parameters are a JSON body. Never send passwords, private messages, unrelated credentials or unnecessary personal data as research parameters. Service-side retention, access rights and billing are controlled by the service's actual terms; this adapter does not promise third-party retention periods or delete remote data.
+
+The key stays in process memory/environment and goes only to the fixed HTTPS origin; it is not a tool argument. Returned occurrences of the exact key are redacted from JSON keys/values. No raw exception, key or argument logging is implemented. Redaction is not a guarantee against transformed or encoded secrets from a server; do not treat it as a substitute for careful handling. The host/OS can access process environment secrets. Use a dedicated customer key and keep host logs appropriately protected.
+
+A process/adapter-instance ledger holds hashed API-key identifiers, snapshot reservations and idempotency keys in memory. It resets on process restart and is not shared with other instances, workers or clients. API responses are delivered to the MCP host as untrusted data, with size/depth boundaries. This development package has made no actual paid queries and has no app-host privacy certification.
