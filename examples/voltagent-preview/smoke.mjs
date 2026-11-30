@@ -1,7 +1,10 @@
 // Original MIT example. No Agent, model, VoltOps account, or provider key.
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
-import { MCPConfiguration } from '@voltagent/core';
+// Set by npm test before the dynamic import: production mode avoids the SDK's
+// non-production models.dev registry auto-refresh. The network guard remains active.
+assert.equal(process.env.NODE_ENV, 'production', 'Run npm test with NODE_ENV=production');
+const { MCPConfiguration } = await import('@voltagent/core');
 const IMAGE = 'ghcr.io/aistudio12/socialmediascraper-mcp-preview@sha256:40e5a9a8cf32412ad04128d8b7176b04261ac8a72e9fba27d9090740c3cd2862';
 const allowed = new Set(['search_operations', 'inspect_operation', 'preview_request']);
 const container = `sms-voltagent-preview-${process.pid}`;

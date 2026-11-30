@@ -45,6 +45,10 @@ The plan must report `request_sent: false` and include dated cost metadata. The 
 
 For one diagnostic check only, it accesses the underlying MCP client and calls `execute_request` with synthetic confirmation fields. The fixed preview entrypoint must return an execution-disabled error. **Raw `getClient()` access is not claimed to inherit the configuration allowlist.** Likewise, this example does not use `getToolsets()` as an authorization boundary. Use the filtered `getTools()` result when exposing tools to an agent.
 
+## Import-time model registry refresh
+
+The first Ubuntu check reached the tool assertions but failed its zero-socket-attempt assertion: importing VoltAgent in a non-production environment starts a background models.dev registry refresh. The guard blocked that connection; it was a model-directory metadata attempt, not a model inference or paid social-data call. `npm test` now explicitly sets `NODE_ENV=production` before dynamically importing the SDK. The published 2.11.1 implementation enables its automatic registry refresh only outside production. This example does not patch the SDK or disable its network guard. The initial failed run is retained in the CI history.
+
 ## Safety and limitations
 
 The shipped container entrypoint fixes execution to disabled and does not read enabling credentials from the environment. An owner who changes its entrypoint or files changes that scope; this is not an authorization boundary against the owner. The Node socket guard is a test diagnostic, not an OS sandbox. It does not cover Docker daemon traffic, package installation, or image pulling. Those setup operations need network access.
