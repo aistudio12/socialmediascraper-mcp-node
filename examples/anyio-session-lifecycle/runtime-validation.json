@@ -1,0 +1,36 @@
+{
+  "anyio": "4.16.0",
+  "mcp": "1.30.0",
+  "backend": "asyncio",
+  "real_sessions": 2,
+  "real_preview_calls": 2,
+  "previews": [
+    {
+      "worker": 0,
+      "request_sent": false,
+      "method": "GET"
+    },
+    {
+      "worker": 1,
+      "request_sent": false,
+      "method": "GET"
+    }
+  ],
+  "cancelled_idle_workers": [
+    0,
+    1
+  ],
+  "sdk_contexts_unwound": [
+    0,
+    1
+  ],
+  "owned_child_pids": [
+    25203,
+    25204
+  ],
+  "owned_subprocesses_reaped": 2,
+  "provider_calls": 0,
+  "paid_calls": 0,
+  "scope": "cancellation while idle after completed previews; not in-flight request cancellation",
+  "parent_socket_attempts": 0
+}
