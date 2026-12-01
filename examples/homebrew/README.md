@@ -1,6 +1,6 @@
-# SocialMediaScraper: self-hosted Homebrew tap
+# SocialMediaScraper: provider-maintained Homebrew tap
 
-This is a provider-maintained, MIT-licensed installer for the existing Node MCP development archive v0.1.1. It is a third-party tap, not a Homebrew/core submission, endorsement, bottle, or npm registry publication. Maintainer: SocialMediaScraper. This guide and test were prepared with AI assistance and checked against the actual source and public CI results.
+This is a provider-maintained, MIT-licensed installer for the existing Node MCP development archive v0.1.1. It is a third-party tap, not a Homebrew/core submission, endorsement, bottle, or npm registry publication. Maintainer: SocialMediaScraper. This guide and test were prepared with AI assistance and reviewed against the actual source. See the public workflow result for installation verification status.
 
 [SocialMediaScraper website](https://socialmediascraper.org/) · [API documentation](https://socialmediascraper.org/docs) · [20 scenario guides](https://github.com/aistudio12/socialmediascraper-mcp/blob/724ae6103d7f12b5212e3e60ad5399f2b64fd36e/docs/skills/index.md)
 
@@ -14,7 +14,7 @@ brew install aistudio12/socialmediascraper/socialmediascraper-mcp
 brew test aistudio12/socialmediascraper/socialmediascraper-mcp
 ```
 
-Homebrew installs its current Node dependency and installs application dependencies under the formula's `libexec`, without modifying npm's global user prefix. The formula pins the 35,283-byte public development archive by SHA256 `98d24faf67114de1596645e40f5808fe514c0acec27a0b8c410aa735439fcc0e`; the separately checksummed `npm-shrinkwrap.json` pins the complete dependency graph. Lifecycle scripts remain disabled. Install needs network access for Homebrew, the release archive, and the pinned npm dependencies; runtime catalog and preview tools operate locally.
+Homebrew installs its current Node dependency and installs application dependencies under the formula's `libexec`, without modifying npm's global user prefix. The formula pins the 35,283-byte public development archive by SHA256 `98d24faf67114de1596645e40f5808fe514c0acec27a0b8c410aa735439fcc0e`; the separately checksummed `npm-shrinkwrap.json` pins the complete dependency graph. The formula makes one packaging-only overlay to the extracted `package.json`: it adds `npm-shrinkwrap.json` to the existing `files` allowlist before Homebrew repacks it. This does not change server/planner/executor/catalog code or the original release archive. Lifecycle scripts remain disabled. Install needs network access for Homebrew, the release archive, and the pinned npm dependencies; runtime catalog and preview tools operate locally.
 
 ## Connect an MCP client
 
@@ -52,7 +52,7 @@ Synthetic preview arguments, not a real person's profile or a captured provider 
 
 The MIT adapter and planner are free software; the provider's social-data backend requires a separate account, API key, and payment under its current terms. The normal adapter includes `execute_request`, disabled by default. An operator can deliberately enable it with the documented environment, positive process budget and explicit per-request price/version confirmation. This Homebrew installer does not permanently disable that opt-in capability. The example configuration and test explicitly keep it disabled and contain no real credentials. Local estimates/process budgets are not an account-level spending cap. Errors can be billable on a real provider request: never automatically retry an ambiguous paid failure.
 
-The archive contains a dated 197-operation catalog, not a live price/availability guarantee. A later website OpenAPI snapshot may add optional headers or other semantics without changing the operation count/version label. Check current provider documentation before enabling paid execution. No GUI-client install, model call, hosted OAuth, live paid data call, Linux Homebrew, or other architecture is claimed by the macOS workflow.
+The package/archive version is 0.1.1; its unchanged MCP `serverInfo.version` metadata currently reports 0.1.0. The archive contains a dated 197-operation catalog, not a live price/availability guarantee. A later website OpenAPI snapshot may add optional headers or other semantics without changing the operation count/version label. Check current provider documentation before enabling paid execution. No GUI-client install, model call, hosted OAuth, live paid data call, Linux Homebrew, or other architecture is claimed by the macOS workflow.
 
 ## Verify and remove
 
