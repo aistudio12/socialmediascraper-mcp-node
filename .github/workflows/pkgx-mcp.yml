@@ -1,0 +1,67 @@
+name: pkgx Pantry MCP installation verification
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  linux-pkgx:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      PKGX_DIR: ${{ runner.temp }}/pkgx-root
+      PKGX_PANTRY_PATH: ${{ github.workspace }}/pantry
+      PKGX_PANTRY_DIR: ${{ github.workspace }}/pantry
+      GITHUB_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: pkgxdev/pantry
+          ref: a9d4a5da146e80683d2484dc09aa6c852fcfdabd
+          path: pantry
+      - name: Overlay only the proposed original recipe
+        run: |
+          mkdir -p pantry/projects/socialmediascraper.org/mcp
+          cp examples/pkgx/package.yml pantry/projects/socialmediascraper.org/mcp/package.yml
+      - uses: pkgxdev/setup@ae783a6306d3ff9f8ac74628d36a08cf5a3de284
+        with:
+          PKGX_DIR: ${{ runner.temp }}/pkgx-root
+      - name: Build actual locked development archive
+        working-directory: pantry
+        run: pkgx bk build socialmediascraper.org/mcp@0.1.1
+      - name: Test actual installed stdio executable
+        working-directory: pantry
+        run: pkgx bk test socialmediascraper.org/mcp@0.1.1
+      - name: Audit proposed recipe
+        working-directory: pantry
+        run: pkgx bk audit socialmediascraper.org/mcp@0.1.1
+      - name: Verify installed lock then move and test the actual installation
+        run: |
+          prefix="$PKGX_DIR/socialmediascraper.org/mcp/v0.1.1"
+          pkgx +nodejs.org@22 node --input-type=module - "$prefix/libexec" <<'JS'
+          import {readFileSync} from 'node:fs';
+          import assert from 'node:assert/strict';
+          const root = process.argv[2];
+          const lock = JSON.parse(readFileSync(`${root}/npm-shrinkwrap.json`));
+          let count = 0;
+          for (const [name, info] of Object.entries(lock.packages)) {
+            if (!name || info.dev) continue;
+            const actual = JSON.parse(readFileSync(`${root}/${name}/package.json`));
+            assert.equal(actual.version, info.version);
+            count++;
+          }
+          assert.equal(count, 8);
+          console.log(`PKGX_MCP_DEPENDENCIES_OK packages=${count}`);
+          JS
+          moved="$RUNNER_TEMP/relocated-mcp"
+          mv "$prefix" "$moved"
+          pkgx +nodejs.org@22 node "$moved/libexec/smoke.cjs" "$moved/bin/socialmediascraper-mcp"
+          mv "$moved" "$prefix"
+          echo PKGX_MCP_RELOCATION_OK
+      - name: Remove this job's own installation artifacts
+        if: always()
+        run: |
+          rm -rf "$PKGX_DIR/socialmediascraper.org/mcp" "$RUNNER_TEMP/relocated-mcp"
+          test ! -e "$PKGX_DIR/socialmediascraper.org/mcp/v0.1.1"
+          test ! -e "$RUNNER_TEMP/relocated-mcp"
+          echo PKGX_MCP_INSTALLATION_REMOVED
