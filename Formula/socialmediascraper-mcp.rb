@@ -8,8 +8,6 @@ class SocialmediascraperMcp < Formula
 
   depends_on "node"
 
-  allow_network_access! :build
-
   resource "dependency-lock" do
     url "https://raw.githubusercontent.com/aistudio12/socialmediascraper-mcp-node/bd8a209862a32f5e713006b0451aa5ee10a4c816/examples/homebrew/npm-shrinkwrap.json"
     version "0.1.1"
@@ -21,6 +19,8 @@ class SocialmediascraperMcp < Formula
     version "0.1.1"
     sha256 "ee67d4e7e003aeb912f4c802261c9c9a1b1c4255033247529ee7df7c1798a74c"
   end
+
+  allow_network_access! :build
 
   def install
     resource("dependency-lock").stage do
@@ -50,6 +50,6 @@ class SocialmediascraperMcp < Formula
   end
 
   test do
-    system Formula["node"].opt_bin/"node", pkgshare/"smoke.cjs", bin/"socialmediascraper-mcp"
+    system formula_opt_bin("node")/"node", pkgshare/"smoke.cjs", bin/"socialmediascraper-mcp"
   end
 end
