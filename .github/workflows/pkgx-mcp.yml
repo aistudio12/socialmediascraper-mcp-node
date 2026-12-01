@@ -8,7 +8,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 25
     env:
-      PKGX_DIR: ${{ runner.temp }}/pkgx-root
+      PKGX_DIR: ${{ github.workspace }}/.pkgx-runtime
       PKGX_PANTRY_PATH: ${{ github.workspace }}/pantry
       PKGX_PANTRY_DIR: ${{ github.workspace }}/pantry
       GITHUB_TOKEN: ${{ github.token }}
@@ -25,7 +25,7 @@ jobs:
           cp examples/pkgx/package.yml pantry/projects/socialmediascraper.org/mcp/package.yml
       - uses: pkgxdev/setup@ae783a6306d3ff9f8ac74628d36a08cf5a3de284
         with:
-          PKGX_DIR: ${{ runner.temp }}/pkgx-root
+          PKGX_DIR: ${{ github.workspace }}/.pkgx-runtime
       - name: Build actual locked development archive
         working-directory: pantry
         run: pkgx bk build socialmediascraper.org/mcp@0.1.1
