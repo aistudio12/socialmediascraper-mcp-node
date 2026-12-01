@@ -1,0 +1,57 @@
+name: Scoop MCP installer
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  windows-install:
+    runs-on: windows-2025
+    timeout-minutes: 15
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@v4
+      - name: Official pinned Scoop bootstrap in disposable runner user directory
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $env:SCOOP = Join-Path $env:RUNNER_TEMP 'sms-scoop'
+          $bootstrap = Join-Path $env:RUNNER_TEMP 'sms-install-scoop.ps1'
+          Invoke-WebRequest 'https://raw.githubusercontent.com/ScoopInstaller/Install/1e2f334083d609986d8c8bc9e31ae8e87c39fab4/install.ps1' -OutFile $bootstrap
+          if ((Get-FileHash $bootstrap -Algorithm SHA256).Hash.ToLowerInvariant() -ne '94f983b190438311e006b957db7c8422709e0ba62a6c2ac04e278164108f2512') { throw 'Official bootstrap checksum mismatch' }
+          # This standard hosted runner is already administrator; this is the
+          # installer's documented switch, not a request to elevate a user PC.
+          & $bootstrap -ScoopDir $env:SCOOP -RunAsAdmin
+          if (!(Test-Path "$env:SCOOP\shims\scoop.ps1")) { throw 'Scoop bootstrap did not install command' }
+          "SCOOP=$env:SCOOP" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
+          "$env:SCOOP\shims" | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
+      - name: Pin Scoop and Main bucket, then add the exact tested custom bucket
+        run: |
+          $ErrorActionPreference = 'Stop'
+          git -C "$env:SCOOP\apps\scoop\current" checkout e6aa3b366bdee8ed138c1e0f7b85192ebdd35d0f
+          if ($LASTEXITCODE -ne 0) { throw 'Cannot pin Scoop runtime' }
+          git -C "$env:SCOOP\buckets\main" checkout 5b8477ec3e3c4d5faf3a65667d2b8040a575ca8a
+          if ($LASTEXITCODE -ne 0) { throw 'Cannot pin Main bucket' }
+          scoop bucket add socialmediascraper https://github.com/aistudio12/socialmediascraper-mcp-node.git
+          git -C "$env:SCOOP\buckets\socialmediascraper" checkout $env:GITHUB_SHA
+          if ($LASTEXITCODE -ne 0) { throw 'Cannot pin custom bucket' }
+          if ((git -C "$env:SCOOP\buckets\socialmediascraper" rev-parse HEAD) -ne $env:GITHUB_SHA) { throw 'Custom bucket source mismatch' }
+      - name: Actual Scoop package and locked npm dependency installation
+        run: |
+          scoop install socialmediascraper/socialmediascraper-mcp
+          if (!(Test-Path "$env:SCOOP\apps\socialmediascraper-mcp\current\src\cli.js")) { throw 'Application source not installed' }
+          if ((git -C "$env:SCOOP\apps\scoop\current" rev-parse HEAD) -ne "e6aa3b366bdee8ed138c1e0f7b85192ebdd35d0f") { throw 'Scoop changed its pinned source during installation' }
+          if ((git -C "$env:SCOOP\buckets\main" rev-parse HEAD) -ne "5b8477ec3e3c4d5faf3a65667d2b8040a575ca8a") { throw 'Main bucket changed its pinned source during installation' }
+          node --version
+          node examples/scoop/verify-install.cjs "$env:SCOOP\apps\socialmediascraper-mcp\current" examples/homebrew/npm-shrinkwrap.json
+          if ($LASTEXITCODE -ne 0) { throw 'Installed dependency lock verification failed' }
+      - name: Real Windows command shim MCP initialization and offline functional checks
+        run: |
+          $shim = (Get-Command socialmediascraper-mcp -CommandType Application).Source
+          node examples/scoop/smoke.cjs $shim
+          if ($LASTEXITCODE -ne 0) { throw 'Installed Windows stdio command checks failed' }
+      - name: Remove only this app and custom bucket in the disposable runner
+        if: always()
+        run: |
+          if (Test-Path "$env:SCOOP\apps\socialmediascraper-mcp\current") { scoop uninstall socialmediascraper-mcp }
+          if (Test-Path "$env:SCOOP\buckets\socialmediascraper") { scoop bucket rm socialmediascraper }
