@@ -1,0 +1,33 @@
+{
+  "node": "v22.22.3",
+  "d3_array": "3.2.5",
+  "d3_dsv": "3.0.2",
+  "mcp_client": "2.4.0",
+  "operations": 197,
+  "methods": [
+    {
+      "method": "GET",
+      "count": 194
+    },
+    {
+      "method": "POST",
+      "count": 3
+    }
+  ],
+  "post_operations": 3,
+  "parameters_inspected": 15,
+  "real_sessions": 1,
+  "real_tool_calls": 5,
+  "session_closed": true,
+  "child_guard_counts": [
+    0
+  ],
+  "csv_catalog_rows": 197,
+  "synthetic_csv_roundtrip": true,
+  "synthetic_nullable_false_zero_preserved": true,
+  "strict_json_invalid_values_rejected": 5,
+  "duplicate_and_bad_price_rejected": true,
+  "provider_calls": 0,
+  "paid_calls": 0,
+  "model_calls": 0
+}
