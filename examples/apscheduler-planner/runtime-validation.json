@@ -1,0 +1,232 @@
+{
+  "at": "2026-12-01T00:02:48.654891+00:00",
+  "passed": true,
+  "python": "3.13.5",
+  "node": "22.22.3",
+  "platform": "macOS arm64",
+  "installedVersions": {
+    "mcp": "2.3.0",
+    "uvicorn": "0.55.0",
+    "h11": "0.16.0",
+    "click": "8.5.1",
+    "typing-inspection": "0.4.5",
+    "typing-extensions": "4.16.0",
+    "starlette": "1.10.0",
+    "anyio": "4.16.0",
+    "idna": "3.20",
+    "sse-starlette": "3.7.1",
+    "python-multipart": "0.0.34",
+    "pyjwt": "2.15.1",
+    "cryptography": "50.0.2",
+    "cffi": "2.1.1",
+    "pycparser": "3.12",
+    "pydantic": "2.14.4",
+    "pydantic-core": "2.50.5",
+    "annotated-types": "0.8.0",
+    "opentelemetry-api": "1.45.2",
+    "mcp-types": "2.3.0",
+    "jsonschema": "4.26.0",
+    "rpds-py": "2026.9.1",
+    "referencing": "0.37.0",
+    "attrs": "26.1.0",
+    "jsonschema-specifications": "2025.9.1",
+    "httpx2": "2.17.0",
+    "truststore": "0.10.5",
+    "httpcore2": "2.17.0",
+    "apscheduler": "3.11.3",
+    "tzlocal": "5.4.5"
+  },
+  "lockHasCompiledPlatformSpecificHashes": true,
+  "freshIsolatedTwoWheelInstall": true,
+  "mcpExistingTaskEnvReused": true,
+  "fullCleanEnvironmentInstall": false,
+  "officialWheelDownloadBytes": 84239,
+  "officialWheelUnpackedBytes": 270812,
+  "adapterSHA256": "98d24faf67114de1596645e40f5808fe514c0acec27a0b8c410aa735439fcc0e",
+  "adapterArchiveFilesMatched": 13,
+  "suite": {
+    "actualCLI": true,
+    "actualScheduler": true,
+    "result": {
+      "website": "https://socialmediascraper.org/",
+      "events": [
+        {
+          "job_id": "synthetic-rejection",
+          "event": "error",
+          "exception_type": "PlanningRejected"
+        },
+        {
+          "job_id": "synthetic-preview",
+          "event": "executed",
+          "result": {
+            "provider_data_request_sent": false,
+            "results": [
+              {
+                "tool": "search_operations",
+                "ok": true,
+                "data": {
+                  "ok": true,
+                  "total": 197,
+                  "offset": 0,
+                  "operations": [
+                    {
+                      "operation_id": "tiktok_profile",
+                      "summary": "Profile",
+                      "platforms": [
+                        "tiktok"
+                      ],
+                      "method": "GET",
+                      "snapshot_usd": "0.002444000",
+                      "published_status_snapshot": "verified"
+                    },
+                    {
+                      "operation_id": "tiktok_profile_region",
+                      "summary": "Profile Region",
+                      "platforms": [
+                        "tiktok"
+                      ],
+                      "method": "GET",
+                      "snapshot_usd": "0.002444000",
+                      "published_status_snapshot": "verified"
+                    },
+                    {
+                      "operation_id": "tiktok_user_audience",
+                      "summary": "User's Audience Demographics",
+                      "platforms": [
+                        "tiktok"
+                      ],
+                      "method": "GET",
+                      "snapshot_usd": "0.063544000",
+                      "published_status_snapshot": "verified"
+                    }
+                  ],
+                  "spec_version": "2026-11-23.2",
+                  "request_sent": false,
+                  "warning": "Offline price snapshot, not a live quote or server billing cap. Paid execution needs separate operator opt-in, customer key, positive process budget and explicit price/version approval. No automatic retry, pagination or top-up."
+                }
+              },
+              {
+                "tool": "inspect_operation",
+                "ok": true,
+                "data": {
+                  "ok": true,
+                  "operation_id": "tiktok_profile",
+                  "method": "GET",
+                  "path": "/v1/tiktok/profile",
+                  "summary": "Profile",
+                  "input_schema": {
+                    "type": "object",
+                    "properties": {
+                      "handle": {
+                        "type": "string"
+                      },
+                      "user_id": {
+                        "type": "string"
+                      },
+                      "cache_max_age": {
+                        "type": "string",
+                        "enum": [
+                          "1d",
+                          "3d",
+                          "7d",
+                          "14d",
+                          "30d"
+                        ]
+                      }
+                    },
+                    "required": [],
+                    "additionalProperties": false
+                  },
+                  "required_any_of": [
+                    [
+                      "handle",
+                      "user_id"
+                    ]
+                  ],
+                  "source_required_any_of": [
+                    [
+                      "handle",
+                      "user_id"
+                    ]
+                  ],
+                  "pagination_fields": [],
+                  "price_snapshot": {
+                    "capability": "tiktok.profile",
+                    "version": "2026-11-23.retail-1",
+                    "currency": "USD",
+                    "unit_scale": 1000000000,
+                    "amount_units": 2444000,
+                    "amount_usd": "0.002444000",
+                    "billing_basis": "request"
+                  },
+                  "published_status_snapshot": "verified",
+                  "spec_version": "2026-11-23.2",
+                  "request_sent": false,
+                  "warning": "Offline price snapshot, not a live quote or server billing cap. Paid execution needs separate operator opt-in, customer key, positive process budget and explicit price/version approval. No automatic retry, pagination or top-up."
+                }
+              },
+              {
+                "tool": "preview_request",
+                "ok": true,
+                "data": {
+                  "ok": true,
+                  "operation_id": "tiktok_profile",
+                  "method": "GET",
+                  "url": "https://socialmediascraper.org/v1/tiktok/profile?handle=synthetic_example",
+                  "body": null,
+                  "idempotency_key": "apscheduler-synthetic-001",
+                  "estimated_unit_usd": "0.002444000",
+                  "request_count": 1,
+                  "estimated_total_usd": "0.002444000",
+                  "within_snapshot_budget": null,
+                  "budget_is_enforced": false,
+                  "price_version": "2026-11-23.retail-1",
+                  "spec_version": "2026-11-23.2",
+                  "request_sent": false,
+                  "execution_component_available": true,
+                  "warning": "Offline price snapshot, not a live quote or server billing cap. Paid execution needs separate operator opt-in, customer key, positive process budget and explicit price/version approval. No automatic retry, pagination or top-up."
+                }
+              }
+            ],
+            "session_closed": true
+          }
+        }
+      ],
+      "mcp_stats": {
+        "started": 2,
+        "closed": 2,
+        "tools": [
+          "search_operations",
+          "inspect_operation",
+          "inspect_operation",
+          "preview_request"
+        ]
+      },
+      "remaining_jobs": 0,
+      "shutdown_event_observed": true,
+      "provider_data_request_sent": false,
+      "finite_date_jobs": 2,
+      "job_store": "default in-memory only",
+      "persistent_or_recurring": false
+    },
+    "pythonNetworkAttempts": 0,
+    "nodeGuardCounts": [
+      0,
+      0
+    ],
+    "expectedRejectedJobLogged": true,
+    "providerCalls": 0,
+    "modelCalls": 0,
+    "paidCalls": 0
+  },
+  "notTested": [
+    "APScheduler4.x",
+    "persistent stores or event brokers",
+    "multiple processes",
+    "retry/recurring schedules",
+    "misfire/coalescing/max-instance behavior under load",
+    "crash or forced termination",
+    "hosted MCP OAuth",
+    "provider/model execution"
+  ]
+}
