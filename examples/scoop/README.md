@@ -1,6 +1,6 @@
 # SocialMediaScraper: provider-maintained Scoop bucket
 
-This MIT-licensed third-party bucket packages the existing Node MCP **v0.1.1 development archive**. It is not a Scoop Main/known-buckets submission, official endorsement, new npm publication, or hosted social-data service. Maintainer: SocialMediaScraper. The documentation and test were prepared with AI assistance. Check the actual workflow result before treating this installer as verified on your platform.
+This MIT-licensed third-party bucket packages the existing Node MCP [**v0.1.1 development archive**](https://github.com/aistudio12/socialmediascraper-mcp-node/releases/download/v0.1.1/socialmediascraper-mcp-0.1.1.tgz). It is not a Scoop Main/known-buckets submission, official endorsement, new npm publication, or hosted social-data service. Maintainer: SocialMediaScraper. The documentation and test were prepared with AI assistance. The following public runs verify the stated Windows scope; GUI clients and other architectures remain untested.
 
 [SocialMediaScraper website](https://socialmediascraper.org/) · [Current API documentation](https://socialmediascraper.org/docs) · [20 scenario guides](https://github.com/aistudio12/socialmediascraper-mcp/blob/724ae6103d7f12b5212e3e60ad5399f2b64fd36e/docs/skills/index.md)
 
@@ -57,7 +57,15 @@ The package/archive version is 0.1.1; its unchanged MCP `serverInfo.version` met
 
 ## Verification and removal
 
-The manual `Scoop MCP installer` workflow is intended to use a standard public Windows runner, a pinned official Scoop bootstrap/runtime/Main bucket, the exact source commit of this bucket, and a real `scoop install`. It checks installed dependency versions against the shrinkwrap and runs the functional stdio test. The test checks initialization, four tools, dated catalog/schema, synthetic previews including three concurrent requests, errors, disabled execution and clean shutdown. This shares test cases with the macOS installer; it is a separate platform run, not additional unique use cases. It is not a production network sandbox or a guarantee for every operator configuration.
+The manual `Scoop MCP installer` workflow uses a standard public Windows runner, a pinned official Scoop bootstrap/runtime/Main bucket, the exact source commit of this bucket, and a real `scoop install`. It checks installed dependency versions against the shrinkwrap and runs the functional stdio test. The test checks initialization, four tools, dated catalog/schema, synthetic previews including three concurrent requests, errors, disabled execution and clean shutdown. This shares test cases with the macOS installer; it is a separate platform run, not additional unique use cases. It is not a production network sandbox or a guarantee for every operator configuration.
+
+Actual public Windows-2025 verification on 2026-12-01:
+
+- [Initial installation run](https://github.com/aistudio12/socialmediascraper-mcp-node/actions/runs/46605160711): checksummed archive and shrinkwrap downloaded, eight production dependency versions matched, actual installed Windows command shim passed 18 MCP checks using the runner's Node 22.23.5. Scoop's Node 26.13.1 was installed, but GitHub's next step had selected Node 22; this difference was observed rather than reported as a Node 26 result.
+- [Scoop-managed Node run](https://github.com/aistudio12/socialmediascraper-mcp-node/actions/runs/46606221749), tested source `2a9bd3d868297873fa5a7f88101564947c6592aa`: workflow persists the managed Node PATH between steps and asserts the real executable path. The actual outputs were `SCOOP_RUNTIME_PATH_OK node=v26.13.1` and `SCOOP_MCP_PREVIEW_OK checks=18 node=26.13.1 providerKeys=0 paidCalls=0`. Installation, dependency-lock verification, functional checks and app/bucket removal all passed. The runtime, manifest, test and original release archive were unchanged; the workflow PATH handling was corrected.
+
+These are 18 shared test cases executed on two observed Node versions, not 36 distinct use cases. Bootstrap, runtime and Main bucket commits are fixed in the workflow; future upstream updates need their own verification.
+
 
 ```powershell
 scoop uninstall socialmediascraper-mcp
