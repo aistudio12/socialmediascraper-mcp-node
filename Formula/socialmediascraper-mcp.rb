@@ -2,7 +2,6 @@ class SocialmediascraperMcp < Formula
   desc "MCP stdio server for offline social-data request planning"
   homepage "https://socialmediascraper.org/"
   url "https://github.com/aistudio12/socialmediascraper-mcp-node/releases/download/v0.1.1/socialmediascraper-mcp-0.1.1.tgz"
-  version "0.1.1"
   sha256 "98d24faf67114de1596645e40f5808fe514c0acec27a0b8c410aa735439fcc0e"
   license "MIT"
 
