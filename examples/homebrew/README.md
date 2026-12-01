@@ -64,3 +64,9 @@ brew untap aistudio12/socialmediascraper
 ```
 
 Dependencies have their own licenses retained in installed package directories. The formula, example, test, and documentation use the repository's MIT license.
+
+## Verified installation scope
+
+The [completed macOS CI run](https://github.com/aistudio12/socialmediascraper-mcp-node/actions/runs/46610680174) tested source `f7e8c75ffe9bb02e12b2d0a8ab887640cf67541c` on the standard `macos-15-intel` runner. The actual install, eight production dependency versions against shrinkwrap, 18 installed stdio assertions, Homebrew Ruby style, and `brew audit --strict` all passed on 2026-12-01. This establishes Intel macOS installation for that source, not Apple Silicon, Linux, a GUI client, live paid execution, or hosted OAuth.
+
+Earlier failures are preserved in the workflow history: missing packaged shrinkwrap, unavailable ARM runner, metadata overwrite handling, two style offenses, and a redundant version declaration. The final runner still reported checkout Node deprecation, preinstalled AWS SAM tap deprecations, and an unrelated preinstalled Hashicorp Vagrant import annotation; these did not fail the completed job. No zero-warning claim is made.
