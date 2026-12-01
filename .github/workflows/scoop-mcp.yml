@@ -45,8 +45,13 @@ jobs:
           node --version
           node examples/scoop/verify-install.cjs "$env:SCOOP\apps\socialmediascraper-mcp\current" examples/homebrew/npm-shrinkwrap.json
           if ($LASTEXITCODE -ne 0) { throw 'Installed dependency lock verification failed' }
+          # Scoop updates PATH inside this step. GitHub starts the next step
+          # from its own environment, so explicitly persist the managed Node.
+          "$env:SCOOP\apps\nodejs\current" | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
       - name: Real Windows command shim MCP initialization and offline functional checks
         run: |
+          node -e "const fs=require('node:fs');require('node:assert/strict').equal(fs.realpathSync(process.execPath).toLowerCase(),fs.realpathSync(process.env.SCOOP+'/apps/nodejs/current/node.exe').toLowerCase());console.log('SCOOP_RUNTIME_PATH_OK node='+process.version)"
+          if ($LASTEXITCODE -ne 0) { throw 'Functional check did not select Scoop-managed Node' }
           $shim = (Get-Command socialmediascraper-mcp -CommandType Application).Source
           node examples/scoop/smoke.cjs $shim
           if ($LASTEXITCODE -ne 0) { throw 'Installed Windows stdio command checks failed' }
