@@ -1,0 +1,112 @@
+{
+  "website": "https://socialmediascraper.org/",
+  "synthetic_inputs": true,
+  "spec_version": "2026-11-23.2",
+  "dialect": "Draft202012Validator, explicit local choice",
+  "inspected_schemas": 2,
+  "observations": [
+    {
+      "case": 0,
+      "operation_id": "tiktok_profile",
+      "core_schema_valid": true,
+      "errors": []
+    },
+    {
+      "case": 1,
+      "operation_id": "tiktok_profile",
+      "core_schema_valid": false,
+      "errors": [
+        {
+          "instance_pointer": "/handle",
+          "schema_pointer": "/properties/handle/type",
+          "keyword": "type"
+        }
+      ]
+    },
+    {
+      "case": 2,
+      "operation_id": "tiktok_profile",
+      "core_schema_valid": false,
+      "errors": [
+        {
+          "instance_pointer": "",
+          "schema_pointer": "/additionalProperties",
+          "keyword": "additionalProperties"
+        }
+      ]
+    },
+    {
+      "case": 3,
+      "operation_id": "facebook_adlibrary_search_ads_post",
+      "core_schema_valid": true,
+      "errors": []
+    },
+    {
+      "case": 4,
+      "operation_id": "facebook_adlibrary_search_ads_post",
+      "core_schema_valid": false,
+      "errors": [
+        {
+          "instance_pointer": "/trim",
+          "schema_pointer": "/properties/trim/type",
+          "keyword": "type"
+        }
+      ]
+    },
+    {
+      "case": 5,
+      "operation_id": "facebook_adlibrary_search_ads_post",
+      "core_schema_valid": false,
+      "errors": [
+        {
+          "instance_pointer": "/search_type",
+          "schema_pointer": "/properties/search_type/enum",
+          "keyword": "enum"
+        }
+      ]
+    },
+    {
+      "case": 6,
+      "operation_id": "tiktok_profile",
+      "core_schema_valid": true,
+      "errors": []
+    }
+  ],
+  "preview_observations": [
+    {
+      "case": 0,
+      "method": "GET",
+      "request_sent": false
+    },
+    {
+      "case": 3,
+      "method": "POST",
+      "request_sent": false
+    },
+    {
+      "case": 6,
+      "core_schema_valid": true,
+      "adapter_preview_rejected": true
+    }
+  ],
+  "alternative_required_groups": [
+    [
+      "handle",
+      "user_id"
+    ]
+  ],
+  "mcp_session_closed": true,
+  "real_sessions": 1,
+  "real_tool_calls": 5,
+  "provider_calls": 0,
+  "paid_calls": 0,
+  "python": "3.13.5",
+  "jsonschema": "4.26.0",
+  "mcp": "1.30.0",
+  "parent_socket_attempts": 0,
+  "local_cases": 7,
+  "invalid_core_cases_not_sent_to_mcp": 4,
+  "json_pointer_escape_fixture_passed": true,
+  "external_reference_policies_rejected": 2,
+  "model_calls": 0
+}
