@@ -1,0 +1,49 @@
+name: Homebrew MCP installer
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  macos-install:
+    runs-on: macos-15
+    timeout-minutes: 15
+    env:
+      HOMEBREW_NO_AUTO_UPDATE: '1'
+      HOMEBREW_NO_ANALYTICS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - name: Explicit third-party tap and exact tested commit
+        run: |
+          brew tap aistudio12/socialmediascraper https://github.com/aistudio12/socialmediascraper-mcp-node.git
+          SMS_TAP_DIR="$(brew --repository aistudio12/socialmediascraper)"
+          git -C "$SMS_TAP_DIR" checkout "$GITHUB_SHA"
+          test "$(git -C "$SMS_TAP_DIR" rev-parse HEAD)" = "$GITHUB_SHA"
+          brew config
+      - name: Install the actual checksummed development archive
+        run: brew install aistudio12/socialmediascraper/socialmediascraper-mcp
+      - name: Verify actual installed dependency versions against shrinkwrap
+        run: |
+          SMS_FORMULA_PREFIX="$(brew --prefix aistudio12/socialmediascraper/socialmediascraper-mcp)"
+          node - "$SMS_FORMULA_PREFIX" <<'NODE'
+          const fs = require('node:fs');
+          const path = require('node:path');
+          const assert = require('node:assert/strict');
+          const app = path.join(process.argv[2], 'libexec/lib/node_modules/socialmediascraper-mcp');
+          const lock = JSON.parse(fs.readFileSync('examples/homebrew/npm-shrinkwrap.json', 'utf8'));
+          const packaged = JSON.parse(fs.readFileSync(path.join(app, 'npm-shrinkwrap.json'), 'utf8'));
+          assert.deepEqual(packaged, lock, 'Installed app retains the exact dependency lock');
+          let count = 0;
+          for (const [relative, expected] of Object.entries(lock.packages)) {
+            if (!relative || expected.dev) continue;
+            const installed = JSON.parse(fs.readFileSync(path.join(app, relative, 'package.json'), 'utf8'));
+            assert.equal(installed.version, expected.version, relative);
+            count++;
+          }
+          console.log(`HOMEBREW_DEPENDENCY_LOCK_OK productionPackages=${count}`);
+          NODE
+      - name: Real installed stdio handshake, previews, errors, and disabled execution
+        run: brew test aistudio12/socialmediascraper/socialmediascraper-mcp
+      - name: Homebrew Ruby style
+        run: brew style aistudio12/socialmediascraper/socialmediascraper-mcp
+      - name: Homebrew strict audit for this third-party formula
+        run: brew audit --strict aistudio12/socialmediascraper/socialmediascraper-mcp
