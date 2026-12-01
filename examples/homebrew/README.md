@@ -1,0 +1,66 @@
+# SocialMediaScraper: self-hosted Homebrew tap
+
+This is a provider-maintained, MIT-licensed installer for the existing Node MCP development archive v0.1.1. It is a third-party tap, not a Homebrew/core submission, endorsement, bottle, or npm registry publication. Maintainer: SocialMediaScraper. This guide and test were prepared with AI assistance and checked against the actual source and public CI results.
+
+[SocialMediaScraper website](https://socialmediascraper.org/) · [API documentation](https://socialmediascraper.org/docs) · [20 scenario guides](https://github.com/aistudio12/socialmediascraper-mcp/blob/724ae6103d7f12b5212e3e60ad5399f2b64fd36e/docs/skills/index.md)
+
+## Install
+
+Install Homebrew first using its official instructions. Then use this exact explicit repository URL: this repository does not use Homebrew's conventional `homebrew-` name.
+
+```sh
+brew tap aistudio12/socialmediascraper https://github.com/aistudio12/socialmediascraper-mcp-node.git
+brew install aistudio12/socialmediascraper/socialmediascraper-mcp
+brew test aistudio12/socialmediascraper/socialmediascraper-mcp
+```
+
+Homebrew installs its current Node dependency and installs application dependencies under the formula's `libexec`, without modifying npm's global user prefix. The formula pins the 35,283-byte public development archive by SHA256 `98d24faf67114de1596645e40f5808fe514c0acec27a0b8c410aa735439fcc0e`; the separately checksummed `npm-shrinkwrap.json` pins the complete dependency graph. Lifecycle scripts remain disabled. Install needs network access for Homebrew, the release archive, and the pinned npm dependencies; runtime catalog and preview tools operate locally.
+
+## Connect an MCP client
+
+Run `command -v socialmediascraper-mcp` and put the returned absolute path in your client's stdio configuration. Example configuration (replace the path with your result):
+
+```json
+{
+  "mcpServers": {
+    "socialmediascraper": {
+      "command": "/absolute/path/from-command-v/socialmediascraper-mcp",
+      "env": {
+        "SOCIALMEDIASCRAPER_ENABLE_PAID_REQUESTS": "false",
+        "SOCIALMEDIASCRAPER_PROCESS_BUDGET_USD": "0"
+      }
+    }
+  }
+}
+```
+
+This command is an MCP stdio server: it waits for protocol input rather than printing a CLI help screen. No API key is needed for `search_operations`, `inspect_operation`, or `preview_request`. Start with `search_operations` using `{"query":"profile","limit":5}`, then `inspect_operation` using `{"operation_id":"tiktok_profile"}`.
+
+Synthetic preview arguments, not a real person's profile or a captured provider response:
+
+```json
+{
+  "operation_id": "tiktok_profile",
+  "parameters": {"handle":"synthetic_example"},
+  "idempotency_key":"brew-synthetic-example"
+}
+```
+
+`preview_request` returns a planned URL, idempotency key, dated estimated unit/total USD cost and `request_sent:false`. It does not fetch social data. Unknown operation IDs and unexpected operation-specific fields return errors. See the operation schema before adding pagination or other arguments; the adapter is not a universal schema-converting SDK.
+
+## Fees, execution, and scope
+
+The MIT adapter and planner are free software; the provider's social-data backend requires a separate account, API key, and payment under its current terms. The normal adapter includes `execute_request`, disabled by default. An operator can deliberately enable it with the documented environment, positive process budget and explicit per-request price/version confirmation. This Homebrew installer does not permanently disable that opt-in capability. The example configuration and test explicitly keep it disabled and contain no real credentials. Local estimates/process budgets are not an account-level spending cap. Errors can be billable on a real provider request: never automatically retry an ambiguous paid failure.
+
+The archive contains a dated 197-operation catalog, not a live price/availability guarantee. A later website OpenAPI snapshot may add optional headers or other semantics without changing the operation count/version label. Check current provider documentation before enabling paid execution. No GUI-client install, model call, hosted OAuth, live paid data call, Linux Homebrew, or other architecture is claimed by the macOS workflow.
+
+## Verify and remove
+
+The manual `Homebrew MCP installer` GitHub workflow taps this repository, checks out its exact tested source commit, performs a real `brew install`, verifies installed dependency versions against the immutable shrinkwrap, and runs the same functional `brew test` against the installed executable. The test performs actual JSON-RPC initialization, lists four tools, reads the dated catalog/schema, validates synthetic previews including three concurrent requests, checks errors/disabled execution, and closes stdio cleanly. It does not replace the server/SDK with mocks. `providerKeys=0 paidCalls=0` describes this test, not all possible operator configurations. It is not a production network sandbox.
+
+```sh
+brew uninstall aistudio12/socialmediascraper/socialmediascraper-mcp
+brew untap aistudio12/socialmediascraper
+```
+
+Dependencies have their own licenses retained in installed package directories. The formula, example, test, and documentation use the repository's MIT license.
