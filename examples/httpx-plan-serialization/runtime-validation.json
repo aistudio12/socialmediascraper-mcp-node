@@ -1,0 +1,112 @@
+{
+  "at": "2026-12-01T00:40:50.084473+00:00",
+  "passed": true,
+  "python": "3.13.5",
+  "node": "22.22.3",
+  "platform": "macOS arm64",
+  "installedVersions": {
+    "httpx": "0.29.0",
+    "idna": "3.20",
+    "httpcore": "1.0.9",
+    "h11": "0.16.0",
+    "certifi": "2026.11.20",
+    "anyio": "4.16.0",
+    "typing-extensions": "4.16.0",
+    "mcp": "1.30.0",
+    "uvicorn": "0.55.0",
+    "click": "8.5.1",
+    "typing-inspection": "0.4.5",
+    "starlette": "1.10.0",
+    "sse-starlette": "3.7.1",
+    "python-multipart": "0.0.34",
+    "pyjwt": "2.15.1",
+    "cryptography": "50.0.2",
+    "cffi": "2.1.1",
+    "pycparser": "3.12",
+    "pydantic": "2.14.4",
+    "pydantic-core": "2.50.5",
+    "annotated-types": "0.8.0",
+    "pydantic-settings": "2.16.3",
+    "python-dotenv": "1.2.4",
+    "jsonschema": "4.26.0",
+    "rpds-py": "2026.9.1",
+    "referencing": "0.37.0",
+    "attrs": "26.1.0",
+    "jsonschema-specifications": "2025.9.1",
+    "httpx-sse": "0.4.3"
+  },
+  "hashLockSubsetPackages": 29,
+  "mcpClientVersion": "1.30.0",
+  "notMcpSDK2_3Claim": true,
+  "existingOwnTaskEnvironmentReused": "work/fastapi-planning-api/venv",
+  "freshInstall": false,
+  "newDownloadBytes": 0,
+  "adapterSHA256": "98d24faf67114de1596645e40f5808fe514c0acec27a0b8c410aa735439fcc0e",
+  "adapter13FilesMatched": true,
+  "suite": {
+    "actualCLI": true,
+    "actualPythonMCPClient": true,
+    "realMcpSessions": 1,
+    "mcpPlanningToolCalls": 4,
+    "realHTTPXSerialization": true,
+    "externalHTTPResponseType": "entirely synthetic MockTransport data, not provider data",
+    "pythonNetworkAttempts": 0,
+    "nodeGuardCounts": [
+      0
+    ],
+    "result": {
+      "website": "https://socialmediascraper.org/",
+      "httpx": "0.29.0",
+      "mcp_plans": 2,
+      "mcp_session_closed_before_serialization": true,
+      "captured_mock_requests": [
+        {
+          "method": "GET",
+          "host": "socialmediascraper.org",
+          "query": {
+            "handle": "synthetic example & \u03a9"
+          },
+          "body": "",
+          "has_authorization": false,
+          "content_type": null
+        },
+        {
+          "method": "POST",
+          "host": "socialmediascraper.org",
+          "query": {},
+          "body": "{\"query\":\"synthetic \u03a9 & example\",\"trim\":true,\"search_type\":\"keyword_exact_phrase\"}",
+          "has_authorization": false,
+          "content_type": "application/json"
+        }
+      ],
+      "synthetic_responses": [
+        {
+          "synthetic_transport_response": true,
+          "method": "GET"
+        },
+        {
+          "synthetic_transport_response": true,
+          "method": "POST"
+        }
+      ],
+      "invalid_plan_envelopes_rejected_without_transport": 9,
+      "httpx_client_closed": true,
+      "transport": "MockTransport, memory only",
+      "provider_data_request_sent": false,
+      "providerCalls": 0,
+      "paidCalls": 0,
+      "modelCalls": 0
+    }
+  },
+  "providerCalls": 0,
+  "modelCalls": 0,
+  "paidCalls": 0,
+  "notTested": [
+    "Live service HTTP response/authentication",
+    "Network redirect behavior",
+    "HTTPX2/hip",
+    "Hosted OAuth",
+    "HTTP/2 sockets/TLS",
+    "Other platforms or Node/Python versions"
+  ]
+}
