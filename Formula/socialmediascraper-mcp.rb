@@ -30,7 +30,7 @@ class SocialmediascraperMcp < Formula
     # otherwise excludes this added lock, so it would not constrain install.
     package_json = JSON.parse((buildpath/"package.json").read)
     package_json.fetch("files") << "npm-shrinkwrap.json"
-    (buildpath/"package.json").write JSON.pretty_generate(package_json) + "\n"
+    (buildpath/"package.json").atomic_write JSON.pretty_generate(package_json) + "\n"
     system "npm", "install", "--omit=dev", *std_npm_args
     bin.install_symlink libexec.glob("bin/*")
     resource("mcp-smoke-test").stage do
