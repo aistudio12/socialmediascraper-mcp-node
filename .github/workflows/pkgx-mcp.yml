@@ -23,9 +23,19 @@ jobs:
         run: |
           mkdir -p pantry/projects/socialmediascraper.org/mcp
           cp examples/pkgx/package.yml pantry/projects/socialmediascraper.org/mcp/package.yml
-      - uses: pkgxdev/setup@ae783a6306d3ff9f8ac74628d36a08cf5a3de284
-        with:
-          PKGX_DIR: ${{ github.workspace }}/.pkgx-runtime
+      - name: Verify and install official pkgx 2.11.1 binary on this runner
+        run: |
+          curl --fail --location --silent --show-error \
+            'https://github.com/pkgxdev/pkgx/releases/download/v2.11.1/pkgx-2.11.1%2Blinux%2Bx86-64.tar.gz' \
+            -o "$RUNNER_TEMP/pkgx-bootstrap.tar.gz"
+          echo "8ef2c4e8fab3b44472c9e2d9c1956430963caa4a7ab7d069a6a2af548d6e060a  $RUNNER_TEMP/pkgx-bootstrap.tar.gz" | sha256sum --check
+          mkdir -p "$RUNNER_TEMP/pkgx-bootstrap" "$RUNNER_TEMP/pkgx-bin"
+          tar -xzf "$RUNNER_TEMP/pkgx-bootstrap.tar.gz" -C "$RUNNER_TEMP/pkgx-bootstrap"
+          binary=$(find "$RUNNER_TEMP/pkgx-bootstrap" -type f -name pkgx -print -quit)
+          test -n "$binary"
+          install -m 755 "$binary" "$RUNNER_TEMP/pkgx-bin/pkgx"
+          echo "$RUNNER_TEMP/pkgx-bin" >> "$GITHUB_PATH"
+          "$RUNNER_TEMP/pkgx-bin/pkgx" --version
       - name: Build actual locked development archive
         working-directory: pantry
         run: pkgx bk build socialmediascraper.org/mcp@0.1.1
