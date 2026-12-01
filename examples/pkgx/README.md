@@ -1,0 +1,15 @@
+# SocialMediaScraper MCP: proposed pkgx Pantry package
+
+Provider-maintained preparation, with AI assistance. This is a proposed Linux x86-64 package for the existing Node stdio adapter, not an accepted Pantry entry or CDN installation promise. No new SDK, social-data backend, or generated model is included.
+
+[SocialMediaScraper website](https://socialmediascraper.org/) · [API documentation](https://socialmediascraper.org/docs/) · [20 scenario guides](https://github.com/aistudio12/socialmediascraper-mcp/blob/724ae6103d7f12b5212e3e60ad5399f2b64fd36e/docs/skills/index.md)
+
+The recipe reuses the real v0.1.1 development archive (35,283 bytes, SHA256 `98d24faf67114de1596645e40f5808fe514c0acec27a0b8c410aa735439fcc0e`), an immutable shrinkwrap, and the original MIT standard-library stdio smoke test. All three resources are SHA256-checked in the build before use. Only v0.1.1 is listed; new releases need an explicit recipe/checksum review. The eight production JavaScript dependencies are locked and npm lifecycle scripts are disabled. The Node 22 runtime and npm build tool resolve from pkgx; those version ranges are not a byte-for-byte operating-system reproducibility claim. Package and dependency license files are retained.
+
+The planned manual public Ubuntu workflow overlays only this recipe onto a pinned Pantry checkout, uses the normal `bk build`, `bk test` and `bk audit` commands, verifies installed dependency versions, physically moves the installed directory and reruns the same 18 stdio assertions through its relative-path wrapper, then removes its own installation artifacts. Until the actual run passes, these are intended checks. Homebrew, Scoop and Conda tests do not establish pkgx compatibility. Repeating the same 18 assertions after relocation is not 36 unique cases. No local pkgx installation is needed.
+
+The four Node tools are `search_operations`, `inspect_operation`, `preview_request` and `execute_request`. Discovery, input-schema inspection and synthetic previews use a bundled dated 197-operation catalog without a provider key. The test uses synthetic values, keeps paid execution disabled, and checks validation errors and blocked execution. No provider/model request, GUI-client installation, hosted OAuth, macOS or other architecture is claimed. The archive is version 0.1.1 while its unchanged `serverInfo.version` reports 0.1.0.
+
+The MIT client is free software. Real social-data execution needs separate provider credentials, payment, explicit local opt-in, a positive process budget and matching price/version confirmation. Preview prices and local process budgets are not live price guarantees or account-level billing caps. Do not automatically retry an ambiguous paid failure. No API key belongs in this recipe, test or public source.
+
+If reviewed, merged, built and distributed by pkgx, the proposed package could provide `socialmediascraper-mcp` through `socialmediascraper.org/mcp`. Until that is independently verified, use the existing source/development-archive installation instructions. A private overlay or local successful build is not a public Pantry publication.
