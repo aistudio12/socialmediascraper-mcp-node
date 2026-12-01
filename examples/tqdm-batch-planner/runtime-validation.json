@@ -1,0 +1,53 @@
+{
+  "python": "3.13.5",
+  "tqdm": "4.70.1",
+  "mcp": "1.30.0",
+  "sessions": 2,
+  "tool_calls": 8,
+  "results": [
+    {
+      "stop_on_error": false,
+      "summary": {
+        "type": "summary",
+        "total_inputs": 3,
+        "attempted": 3,
+        "previews": 2,
+        "rejected": 1,
+        "not_attempted": 0,
+        "mcp_tool_calls": 5,
+        "mcp_session_closed": true,
+        "progress_closed": true,
+        "provider_calls": 0,
+        "paid_calls": 0,
+        "synthetic_inputs": true
+      },
+      "jsonl_records": 4,
+      "stderr_progress_present": true,
+      "stdout_json_only": true
+    },
+    {
+      "stop_on_error": true,
+      "summary": {
+        "type": "summary",
+        "total_inputs": 3,
+        "attempted": 2,
+        "previews": 1,
+        "rejected": 1,
+        "not_attempted": 1,
+        "mcp_tool_calls": 3,
+        "mcp_session_closed": true,
+        "progress_closed": true,
+        "provider_calls": 0,
+        "paid_calls": 0,
+        "synthetic_inputs": true
+      },
+      "jsonl_records": 3,
+      "stderr_progress_present": true,
+      "stdout_json_only": true
+    }
+  ],
+  "parent_network_attempts": 0,
+  "provider_calls": 0,
+  "paid_calls": 0,
+  "model_calls": 0
+}
