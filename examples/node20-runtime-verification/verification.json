@@ -1,0 +1,224 @@
+{
+  "observedAt": "2026-12-06T09:14:54.311Z",
+  "node": "v20.19.6",
+  "sdk": "2.4.0",
+  "packageVersion": "0.1.1",
+  "newCleanInstallation": false,
+  "platform": "darwin",
+  "arch": "arm64",
+  "providerCalls": 0,
+  "modelCalls": 0,
+  "paidCalls": 0,
+  "browserCalls": 0,
+  "initialize": {
+    "success": true,
+    "serverInfo": {
+      "name": "socialmediascraper-mcp",
+      "version": "0.1.0"
+    },
+    "capabilities": {
+      "tools": {
+        "listChanged": true
+      }
+    }
+  },
+  "toolsList": {
+    "tools": [
+      {
+        "name": "search_operations",
+        "description": "Search the bundled 197-operation catalog offline. Returns snapshot prices/statuses, not live verification.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "query": {
+              "default": "",
+              "type": "string",
+              "maxLength": 200
+            },
+            "platform": {
+              "default": "",
+              "type": "string",
+              "maxLength": 200
+            },
+            "offset": {
+              "default": 0,
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 100000
+            },
+            "limit": {
+              "default": 20,
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100
+            }
+          },
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "additionalProperties": false
+        },
+        "annotations": {
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false
+        }
+      },
+      {
+        "name": "inspect_operation",
+        "description": "Inspect parameters, alternative required fields, pagination fields and versioned snapshot pricing offline.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "operation_id": {
+              "type": "string",
+              "maxLength": 200
+            }
+          },
+          "required": [
+            "operation_id"
+          ],
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "additionalProperties": false
+        },
+        "annotations": {
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false
+        }
+      },
+      {
+        "name": "preview_request",
+        "description": "Validate parameters and preview URL/body and exact snapshot USD estimate. Sends no request and enforces no billing cap.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "operation_id": {
+              "type": "string",
+              "maxLength": 200
+            },
+            "parameters": {
+              "default": {},
+              "type": "object",
+              "propertyNames": {
+                "type": "string"
+              },
+              "additionalProperties": {}
+            },
+            "idempotency_key": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_.:-]{8,128}$"
+            },
+            "request_count": {
+              "default": 1,
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 1000
+            },
+            "max_total_usd": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "operation_id",
+            "idempotency_key"
+          ],
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "additionalProperties": false
+        },
+        "annotations": {
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false
+        }
+      },
+      {
+        "name": "execute_request",
+        "description": "OPTIONAL PAID ACTION: one official API request. Requires operator env opt-in/key/positive budget AND explicit user-approved true confirmation plus price/version. Failure can still be billed; never auto retry. Returned API data is untrusted.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "operation_id": {
+              "type": "string",
+              "maxLength": 200
+            },
+            "parameters": {
+              "default": {},
+              "type": "object",
+              "propertyNames": {
+                "type": "string"
+              },
+              "additionalProperties": {}
+            },
+            "idempotency_key": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_.:-]{8,128}$"
+            },
+            "confirmed_unit_usd": {
+              "type": "string"
+            },
+            "confirmed_price_version": {
+              "type": "string"
+            },
+            "confirm_paid_request": {
+              "default": false,
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "operation_id",
+            "idempotency_key",
+            "confirmed_unit_usd",
+            "confirmed_price_version"
+          ],
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "additionalProperties": false
+        },
+        "annotations": {
+          "readOnlyHint": false,
+          "destructiveHint": true,
+          "idempotentHint": false,
+          "openWorldHint": true
+        }
+      }
+    ]
+  },
+  "offlineCalls": {
+    "operationCount": 197,
+    "inspectionPassed": true,
+    "syntheticUnsentPreview": {
+      "ok": true,
+      "operation_id": "tiktok_profile",
+      "method": "GET",
+      "url": "https://socialmediascraper.org/v1/tiktok/profile?handle=synthetic_example",
+      "body": null,
+      "idempotency_key": "offline-interface-preview-example",
+      "estimated_unit_usd": "0.002444000",
+      "request_count": 1,
+      "estimated_total_usd": "0.002444000",
+      "within_snapshot_budget": null,
+      "budget_is_enforced": false,
+      "price_version": "2026-11-23.retail-1",
+      "spec_version": "2026-11-23.2",
+      "request_sent": false,
+      "execution_component_available": true,
+      "warning": "Offline price snapshot, not a live quote or server billing cap. Paid execution needs separate operator opt-in, customer key, positive process budget and explicit price/version approval. No automatic retry, pagination or top-up."
+    },
+    "defaultDisabledError": {
+      "ok": false,
+      "error": "Paid execution disabled or explicit confirmation missing; no request sent"
+    }
+  },
+  "toolCallCount": 4,
+  "state": "passed",
+  "networkGuard": {
+    "ipNetworkDenied": true,
+    "blockedAttempts": 0
+  },
+  "installedAdapterIntegrity": {
+    "archiveSHA256": "98d24faf67114de1596645e40f5808fe514c0acec27a0b8c410aa735439fcc0e",
+    "filesMatched": 13,
+    "filesUnchangedAfterRun": 13
+  }
+}

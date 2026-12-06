@@ -24,7 +24,7 @@ Actual Ubuntu checks passed for `linux/amd64`: [build and publish](https://githu
 
 ## Requirements and local installation
 
-This package and the installed official SDK v2.4.0 declare Node.js **>=20**. Tested here on Node 22.22.3; Node 20 itself and desktop MCP host apps have not been tested. No global installs are required.
+This package and the installed official SDK v2.4.0 declare Node.js **>=20**. The original checks used Node 22.22.3. On 2026-12-06, the same hash-verified v0.1.1 archive and retained dependencies also passed real SDK stdio discovery and four offline/default-disabled tool calls with **Node 20.19.6 on macOS arm64**, using that executable for both client and server. This reused an existing installation; it was not a clean dependency installation. A separate [Ubuntu Linux x64 consumer CI run](https://github.com/shisan12323/socialmediascraper-node20-docs-contribution/actions/runs/47641219981) also passed with Node 20.19.6 after installing the verified archive and client SDK 2.4.0 into a fresh isolated prefix. See the [reproducible Node 20 check and dated evidence](examples/node20-runtime-verification/README.md). Other Node 20 patch versions and desktop MCP host apps were not tested. No global installs are required.
 
 From the source directory:
 
