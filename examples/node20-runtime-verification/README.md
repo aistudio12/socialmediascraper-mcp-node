@@ -1,0 +1,31 @@
+# Node 20.19.6: real stdio check, no paid data
+
+This is an additional **dated runtime-compatibility check**, not another MCP server, a new release or a desktop-client certification. [SocialMediaScraper](https://socialmediascraper.org/) provides the separate prepaid data API. Read its [documentation](https://socialmediascraper.org/docs/) and [pricing](https://socialmediascraper.org/pricing/) before enabling retrieval.
+
+## What was actually run
+
+On 2026-12-06, Node **20.19.6**, macOS arm64, official modular MCP SDK **2.4.0**. The same Node executable ran this real SDK client and the installed CLI child. Four tools were discovered. Four tool calls checked a 197-operation catalog, input inspection, a synthetic unsent `tiktok_profile` preview and refusal of `execute_request` under the default-off/zero-budget environment. No model was configured. No provider or paid-data request ran. The child diagnostic network guard recorded zero attempts.
+
+The installed artifact was the existing GitHub development prerelease **0.1.1**, SHA-256 `98d24faf67114de1596645e40f5808fe514c0acec27a0b8c410aa735439fcc0e`. All 13 installed adapter files matched that verified archive before and after the check. Existing dependencies were reused; there was no SDK/runtime download or clean dependency installation for this check. The unchanged MCP initialize metadata still reports **0.1.0**. The original 24 source tests remain their earlier evidence; they were not rerun or added to this call count.
+
+## Reproduce with an installation you own
+
+Use an actual Node 20 executable. No change to a global MCP configuration is needed. `node --version` must name the version you intend to test. These commands assume you downloaded the three example files (`verify.mjs`, `deny-ip-network.mjs`, this guide) together, separately from the immutable development archive:
+
+```sh
+# Setup uses network and may download dependencies; it does not retrieve API data.
+npm install --ignore-scripts --no-audit --no-fund --prefix ./mcp-test \
+  https://github.com/aistudio12/socialmediascraper-mcp-node/releases/download/v0.1.1/socialmediascraper-mcp-0.1.1.tgz
+
+# Replace node with the actual Node 20 executable if another version is on PATH.
+node --version
+node ./verify.mjs ./mcp-test ./node20-verification-output
+```
+
+Verify the archive digest before installing when establishing artifact identity. A GitHub versioned asset URL alone can be replaced; it is not a cryptographic pin. This package has not been published by package name to npm or PyPI. The example starts `src/cli.js` from the specified local prefix, with an empty key, `SOCIALMEDIASCRAPER_ENABLE_PAID_REQUESTS=false` and `SOCIALMEDIASCRAPER_PROCESS_BUDGET_USD=0`. It does not invoke npm during MCP startup. Output files go only to the explicit test-output directory.
+
+## Interpret the result narrowly
+
+`verification.json` is the recorded run of this portable harness, not a current-price or availability assertion. The bundled spec (`2026-11-23.2`) and prices (`2026-11-23.retail-1`) are historical. A later schema may keep its label while changing optional headers or response codes. The synthetic handle is not retrieved user data. Search/inspect/preview are local; real retrieval needs a customer's prepaid key, opt-in, positive estimated budget and per-request confirmation/version inputs. An estimate is not a billing cap or credit reservation; failures can be billed, and a boolean is not proof of human approval.
+
+The guard is a diagnostic JavaScript preload over known network entry points, **not an OS security sandbox or a security audit**. Do not use it as an isolation boundary for untrusted code. One passing Node 20.19.6/macOS arm64 run does not establish every Node 20 patch, Windows/Linux, desktop MCP host, hosted OAuth or paid API execution. This documentation and harness are AI-assisted; the runtime/catalog/licence/tag/release bytes are unchanged.
