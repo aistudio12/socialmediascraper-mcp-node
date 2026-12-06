@@ -15,12 +15,15 @@ Use an actual Node 20 executable. No change to a global MCP configuration is nee
 ```sh
 # Setup uses network and may download dependencies; it does not retrieve API data.
 npm install --ignore-scripts --no-audit --no-fund --prefix ./mcp-test \
-  https://github.com/aistudio12/socialmediascraper-mcp-node/releases/download/v0.1.1/socialmediascraper-mcp-0.1.1.tgz
+  https://github.com/aistudio12/socialmediascraper-mcp-node/releases/download/v0.1.1/socialmediascraper-mcp-0.1.1.tgz \
+  @modelcontextprotocol/client@2.4.0
 
 # Replace node with the actual Node 20 executable if another version is on PATH.
 node --version
 node ./verify.mjs ./mcp-test ./node20-verification-output
 ```
+
+The verifier imports the separate official modular client SDK, so install `@modelcontextprotocol/client@2.4.0` explicitly as shown above. Installing only the server archive does not provide that client dependency.
 
 Verify the archive digest before installing when establishing artifact identity. A GitHub versioned asset URL alone can be replaced; it is not a cryptographic pin. This package has not been published by package name to npm or PyPI. The example starts `src/cli.js` from the specified local prefix, with an empty key, `SOCIALMEDIASCRAPER_ENABLE_PAID_REQUESTS=false` and `SOCIALMEDIASCRAPER_PROCESS_BUDGET_USD=0`. It does not invoke npm during MCP startup. Output files go only to the explicit test-output directory.
 

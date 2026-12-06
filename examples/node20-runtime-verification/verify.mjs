@@ -28,7 +28,7 @@ transport.stderr.on('data', data => { stderr += data.toString(); });
 const client = new Client({name: 'socialmediascraper-offline-interface-verification', version: '1.0.0'});
 const unpack = value => JSON.parse(value.content.find(c => c.type === 'text').text);
 const proof = {observedAt: new Date().toISOString(), node: process.version, sdk: sdk.version,
-  packageVersion: pkg.version, newCleanInstallation: false, platform: process.platform, arch: process.arch,
+  packageVersion: pkg.version, setupScope: 'Caller-provided prefix; installation provenance must be verified separately', platform: process.platform, arch: process.arch,
   providerCalls: 0, modelCalls: 0, paidCalls: 0, browserCalls: 0};
 try {
   await client.connect(transport, {timeout: 15000});
